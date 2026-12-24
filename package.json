@@ -1,0 +1,30 @@
+{
+  "name": "zhinan-workbench",
+  "version": "1.0.0",
+  "description": "指南工作台 — 专为中文用户打造的 Obsidian 开箱精装工作台与高颜值多端导出插件（智能首页 + 日历待办 + 零语法编辑 + 公众号/小红书卡片导出）",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+    "test": "vitest run",
+    "package": "npm run build && node scripts/pack-release.mjs"
+  },
+  "keywords": [
+    "obsidian",
+    "obsidian-plugin",
+    "chinese",
+    "dashboard",
+    "xiaohongshu",
+    "wechat"
+  ],
+  "author": "obsidian指南",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "builtin-modules": "^4.0.0",
+    "esbuild": "^0.25.0",
+    "obsidian": "latest",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.5"
+  }
+}
