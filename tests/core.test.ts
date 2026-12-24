@@ -6,7 +6,8 @@ import {
   toggleTaskLine,
 } from "../src/services/vaultScanner";
 import { parseObsidianMarkdown, renderWechatHtml } from "../src/services/markdownClean";
-import { generateLicenseKey, unbindDevice, verifyAndBindDevice } from "../server/src/licenseLogic";
+import { ensureDeviceId, isProActive, normalizeLicenseKey } from "../src/services/license";
+import { DEFAULT_SETTINGS } from "../src/types";
 
 describe("vaultScanner 核心能力测试", () => {
   it("应穿透 Callout 提示框提取待办，并忽略代码块内的示例任务", () => {
@@ -82,36 +83,20 @@ tags: [公众号]
   });
 });
 
-describe("server licenseLogic 发码与多设备绑定测试", () => {
-  it("生成的激活码应符合 ZNWB-XXXX-XXXX-XXXX 格式", () => {
-    const key = generateLicenseKey();
-    expect(key).toMatch(/^ZNWB-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/);
+describe("client license 授权格式与状态校验测试", () => {
+  it("激活码应自动去空格并规范化为大写", () => {
+    expect(normalizeLicenseKey("  znwb-aaaa-bbbb-cccc  ")).toBe("ZNWB-AAAA-BBBB-CCCC");
   });
 
-  it("应正确校验设备绑定上限，并允许解绑后新设备接入", () => {
-    const rec = {
-      key: "ZNWB-AAAA-BBBB-CCCC",
-      plan: "pro" as const,
-      status: "active" as const,
-      maxDevices: 2,
-      devices: [] as string[],
-      createdAt: "2026-12-20T00:00:00Z",
-    };
+  it("免费版默认未激活 Pro，写入有效授权后正确识别并生成设备码", () => {
+    const s = { ...DEFAULT_SETTINGS };
+    expect(isProActive(s)).toBe(false);
+    const id = ensureDeviceId(s);
+    expect(id).toMatch(/^ZN-/);
 
-    const r1 = verifyAndBindDevice(rec, "ZN-WIN-01");
-    expect(r1.ok).toBe(true);
-    expect(r1.updated?.devices).toEqual(["ZN-WIN-01"]);
-
-    const r2 = verifyAndBindDevice(r1.updated!, "ZN-MOB-02");
-    expect(r2.ok).toBe(true);
-
-    const r3 = verifyAndBindDevice(r2.updated!, "ZN-MAC-03");
-    expect(r3.ok).toBe(false);
-    expect(r3.status).toBe(403);
-
-    const afterUnbind = unbindDevice(r2.updated!, "ZN-WIN-01");
-    const r4 = verifyAndBindDevice(afterUnbind, "ZN-MAC-03");
-    expect(r4.ok).toBe(true);
-    expect(r4.updated?.devices).toEqual(["ZN-MOB-02", "ZN-MAC-03"]);
+    s.licensePlan = "pro";
+    s.licenseKey = "ZNWB-AAAA-BBBB-CCCC";
+    s.licenseVerifiedAt = Date.now();
+    expect(isProActive(s)).toBe(true);
   });
 });
