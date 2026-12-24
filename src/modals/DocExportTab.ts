@@ -103,7 +103,7 @@ interface HandlerDeps {
   setTheme: (t: WechatThemeId) => void;
   setCover: (v: boolean) => void;
   setToc: (v: boolean) => void;
-  getExportOpts: () => ReturnType<typeof Object> & {
+  getExportOpts: () => {
     title: string; author: string; subtitle: string; themeId: WechatThemeId;
     includeCover: boolean; includeToc: boolean; selectedChapters: ChapterSlice[];
   };

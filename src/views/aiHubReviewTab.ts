@@ -44,7 +44,7 @@ export async function renderAIReviewTab(
   for (const file of displayList) {
     const content = await plugin.app.vault.cachedRead(file);
     const card = grid.createDiv({ cls: "zn-gallery-item" });
-    card.createDiv({ cls: "zn-gallery-accent" }).style.background = "#8b5cf6";
+    card.createDiv({ cls: "zn-gallery-accent zn-review-accent" });
 
     const body = card.createDiv({ cls: "zn-gallery-body" });
     body.createDiv({ cls: "zn-gallery-folder", text: `🤖 ${formatDateYYYYMMDD(new Date(file.stat.mtime))} · ${file.parent?.path || "根目录"}` });

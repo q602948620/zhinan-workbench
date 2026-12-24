@@ -154,12 +154,7 @@ export function buildPrintablePdfHtml(opts: DocExportOptions): string {
 
 export function triggerPrintToPdf(printableHtml: string): boolean {
   const iframe = document.createElement("iframe");
-  iframe.style.position = "fixed";
-  iframe.style.right = "0";
-  iframe.style.bottom = "0";
-  iframe.style.width = "0";
-  iframe.style.height = "0";
-  iframe.style.border = "0";
+  iframe.addClass("zn-print-frame");
 
   let printed = false;
   const runPrint = () => {

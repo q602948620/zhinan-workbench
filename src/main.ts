@@ -165,7 +165,7 @@ export default class ZhinanWorkbenchPlugin extends Plugin {
       leaf = this.app.workspace.getLeaf(false);
       await leaf.setViewState({ type: VIEW_TYPE_ZHINAN_HOME, active: true });
     }
-    this.app.workspace.revealLeaf(leaf);
+    await this.app.workspace.revealLeaf(leaf);
     if (leaf.view instanceof ZhinanHomeView) await leaf.view.refresh();
   }
 
@@ -173,7 +173,7 @@ export default class ZhinanWorkbenchPlugin extends Plugin {
     const existing = this.app.workspace.getLeavesOfType(VIEW_TYPE_ZHINAN_CALENDAR);
     const leaf = existing.length > 0 ? existing[0] : this.app.workspace.getLeaf(false);
     await leaf.setViewState({ type: VIEW_TYPE_ZHINAN_CALENDAR, active: true });
-    this.app.workspace.revealLeaf(leaf);
+    await this.app.workspace.revealLeaf(leaf);
     if (leaf.view instanceof ZhinanBigCalendarView) leaf.view.refresh();
   }
 
@@ -181,7 +181,7 @@ export default class ZhinanWorkbenchPlugin extends Plugin {
     const existing = this.app.workspace.getLeavesOfType(VIEW_TYPE_ZHINAN_KANBAN);
     const leaf = existing.length > 0 ? existing[0] : this.app.workspace.getLeaf(false);
     await leaf.setViewState({ type: VIEW_TYPE_ZHINAN_KANBAN, active: true });
-    this.app.workspace.revealLeaf(leaf);
+    await this.app.workspace.revealLeaf(leaf);
     if (leaf.view instanceof ZhinanKanbanView) leaf.view.refresh();
   }
 
@@ -189,7 +189,7 @@ export default class ZhinanWorkbenchPlugin extends Plugin {
     const existing = this.app.workspace.getLeavesOfType(VIEW_TYPE_ZHINAN_AI_HUB);
     const leaf = existing.length > 0 ? existing[0] : this.app.workspace.getLeaf(false);
     await leaf.setViewState({ type: VIEW_TYPE_ZHINAN_AI_HUB, active: true });
-    this.app.workspace.revealLeaf(leaf);
+    await this.app.workspace.revealLeaf(leaf);
     if (leaf.view instanceof ZhinanAIHubView) leaf.view.refresh();
   }
 

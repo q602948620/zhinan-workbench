@@ -24,7 +24,11 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
-          name: Release ${{ github.ref_name }}
+          name: Zhinan Workbench ${{ github.ref_name }}
+          body: |
+            ### Zhinan Workbench ${{ github.ref_name }}
+            - Smart Home Dashboard, Left-Sort / Right-Move drag-and-drop sidebar reordering, custom Emoji icons & colors, Chinese/Pinyin `/` Slash Menu, Floating Toolbar, 4-in-1 Export Studio, and AI Collaboration Hub.
+            - Compliance & polish updates for Obsidian Community Directory automated review.
           draft: false
           prerelease: false
           files: |

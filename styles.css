@@ -711,3 +711,13 @@ button.zn-bigcal-add-btn:hover { background: rgba(37, 99, 235, 0.14) !important;
 .nav-files-container.zn-drop-into {
   box-shadow: inset 0 -3px 0 0 var(--interactive-accent, #3b82f6) !important;
 }
+.zn-callout-preview-sub { background-color: #ffffff; }
+.zn-review-accent { background: #8b5cf6; }
+.zn-print-frame {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border: 0;
+}

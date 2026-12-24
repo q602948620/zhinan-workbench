@@ -154,7 +154,6 @@ export class CalloutBuilderModal extends Modal {
         const subStyle = CALLOUT_STYLES.find((s) => s.type === this.nestedType) || CALLOUT_STYLES[0];
         const subBox = box.createDiv({ cls: "zn-callout-preview-sub" });
         subBox.style.borderLeftColor = subStyle.color;
-        subBox.style.backgroundColor = "#ffffff";
         const subHead = subBox.createDiv({ cls: "zn-callout-preview-title" });
         subHead.style.color = subStyle.color;
         subHead.setText(`${subStyle.emoji} ${nestedTitleInput.value.trim() || subStyle.label}`);
