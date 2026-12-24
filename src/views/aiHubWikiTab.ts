@@ -34,7 +34,7 @@ export function renderAIWikiTab(
     cls: "zn-btn zn-btn-primary zn-btn-sm",
     text: hasRules ? "🔄 补全缺失目录/规范文件" : "🚀 一键搭建三层 AI 知识库",
   });
-  initBtn.addEventListener("click", async () => {
+  initBtn.addEventListener("click", () => { void (async () => {
     const res = await installTemplatePack(plugin.app, LLM_WIKI_PACK, {
       targetRoot: wikiRoot,
       record: plugin.settings.wizardArtifacts,
@@ -45,7 +45,7 @@ export function renderAIWikiTab(
       4500
     );
     onRefresh();
-  });
+  })(); });
 
   if (hasRules) {
     const openRuleBtn = actionRow.createEl("button", { cls: "zn-btn zn-btn-secondary zn-btn-sm", text: "📜 打开 AI-RULES.md" });
@@ -91,7 +91,7 @@ function renderPromptLauncher(
       cls: `zn-btn zn-btn-sm zn-btn-block ${preset.proOnly && !proActive ? "zn-btn-pro" : "zn-btn-secondary"}`,
       text: preset.proOnly && !proActive ? "💎 解锁 Pro 高级指令" : "📋 一键复制指令给 WorkBuddy",
     });
-    btn.addEventListener("click", async () => {
+    btn.addEventListener("click", () => { void (async () => {
       if (preset.proOnly && !proActive) {
         plugin.openProUpgrade(`AI 协作指令 · ${preset.title}`, onRefresh);
         return;
@@ -99,6 +99,6 @@ function renderPromptLauncher(
       const promptText = preset.build(Array.from(selectedPaths), wikiRoot);
       await navigator.clipboard.writeText(promptText);
       new Notice("✅ 已复制精准指令！直接粘贴发给 WorkBuddy / Claude Code 即可执行。", 4500);
-    });
+    })(); });
   });
 }

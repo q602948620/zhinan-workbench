@@ -1,4 +1,4 @@
-import { MarkdownView, Notice } from "obsidian";
+import { MarkdownView, Notice, Platform } from "obsidian";
 import type ZhinanWorkbenchPlugin from "../main";
 import { isProActive } from "../services/license";
 import { CalloutBuilderModal } from "./CalloutModal";
@@ -207,9 +207,11 @@ export class FloatingToolbarController {
     let left = rect.left + rect.width / 2 - barWidth / 2;
     left = Math.max(margin, Math.min(window.innerWidth - barWidth - margin, left));
 
-    let top = rect.top - barHeight - 10;
-    if (top < margin) {
+    let top = Platform.isMobile ? rect.bottom + 14 : rect.top - barHeight - 10;
+    if (!Platform.isMobile && top < margin) {
       top = rect.bottom + 10;
+    } else if (Platform.isMobile) {
+      top = Math.min(window.innerHeight - barHeight - 72, Math.max(margin, top));
     }
 
     this.toolbarEl.style.left = `${Math.round(left)}px`;

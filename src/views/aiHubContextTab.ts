@@ -133,18 +133,18 @@ function bindContextBundlerLogic(d: BundlerDeps): void {
   d.codeCb.addEventListener("change", () => { d.setStripCode(d.codeCb.checked); void updateStats(); });
 
   const copyBtn = d.actionWrap.createEl("button", { cls: "zn-btn zn-btn-primary", text: "📋 复制精简上下文发给 WorkBuddy" });
-  copyBtn.addEventListener("click", async () => {
+  copyBtn.addEventListener("click", () => { void (async () => {
     const res = await buildBundleText();
     if (!res.text) return new Notice("请至少勾选 1 篇笔记");
     await navigator.clipboard.writeText(res.text);
     new Notice(`✅ 已复制 ${res.fileCount} 篇精简上下文（约 ${res.tokens} Tokens），直接粘贴给 WorkBuddy 即可！`, 4500);
-  });
+  })(); });
 
   const exportFileBtn = d.actionWrap.createEl("button", {
     cls: `zn-btn ${d.proActive ? "zn-btn-secondary" : "zn-btn-pro"}`,
     text: d.proActive ? "💾 生成 _ai_context.md 精准投喂文件" : "💎 生成 _ai_context.md [Pro]",
   });
-  exportFileBtn.addEventListener("click", async () => {
+  exportFileBtn.addEventListener("click", () => { void (async () => {
     if (!d.proActive) return d.plugin.openProUpgrade("生成 _ai_context.md 精准投喂文件", d.onRefresh);
     const res = await buildBundleText();
     if (!res.text) return new Notice("请至少勾选 1 篇笔记");
@@ -157,7 +157,7 @@ function bindContextBundlerLogic(d: BundlerDeps): void {
     if (exist instanceof TFile) await d.plugin.app.vault.modify(exist, res.text);
     else await d.plugin.app.vault.create(outPath, res.text);
     new Notice(`✅ 已输出至「${outPath}」（约 ${res.tokens} Tokens），让 WorkBuddy 只读此文件即可！`, 5000);
-  });
+  })(); });
 
   renderCandidates();
 }

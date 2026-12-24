@@ -23,7 +23,7 @@ export class MakeoverModal extends Modal {
       .map((f) => f.path);
 
     const header = contentEl.createDiv({ cls: "zn-modal-header" });
-    header.createEl("div", { cls: "zn-badge-pill", text: "✨ 指南工作台 · 1 秒整库换装魔法" });
+    header.createDiv( { cls: "zn-badge-pill", text: "✨ 指南工作台 · 1 秒整库换装魔法" });
     header.createEl("h2", { text: "一键将毛坯房升级为高颜值精装库" });
     header.createEl("p", {
       cls: "zn-muted",
@@ -35,14 +35,14 @@ export class MakeoverModal extends Modal {
 
     const footer = contentEl.createDiv({ cls: "zn-modal-footer" });
     const resetBtn = footer.createEl("button", { cls: "zn-btn zn-btn-ghost", text: "🧹 恢复原始简约默认" });
-    resetBtn.addEventListener("click", async () => {
+    resetBtn.addEventListener("click", () => { void (async () => {
       this.plugin.settings.homeTheme = "minimal-clean";
       this.plugin.settings.itemStyles = {};
       await this.plugin.saveSettings();
       this.plugin.refreshHomeViews();
       new Notice("已恢复默认首页皮肤与清爽原始文件夹。");
       this.close();
-    });
+    })(); });
 
     const closeBtn = footer.createEl("button", { cls: "zn-btn zn-btn-secondary", text: "关闭" });
     closeBtn.addEventListener("click", () => this.close());
@@ -71,7 +71,7 @@ export class MakeoverModal extends Modal {
       text: preset.proOnly && !proActive ? "💎 解锁 Pro 一键换装" : "✨ 1 秒应用整套精装",
     });
 
-    btn.addEventListener("click", async () => {
+    btn.addEventListener("click", () => { void (async () => {
       if (preset.proOnly && !proActive) {
         this.plugin.openProUpgrade(`1 秒整库换装 · ${preset.name}`, () => this.onOpen());
         return;
@@ -84,7 +84,7 @@ export class MakeoverModal extends Modal {
       this.plugin.refreshHomeViews();
       new Notice(`✨ 「${preset.name}」换装完成！已美化首页皮肤与 ${topFolders.length} 个顶级目录。`, 4500);
       this.close();
-    });
+    })(); });
   }
 
   onClose(): void { this.contentEl.empty(); }

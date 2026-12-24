@@ -154,7 +154,7 @@ export class ZhinanHomeView extends ItemView {
 
     const topRow = hero.createDiv({ cls: "zn-hero-top" });
     const left = topRow.createDiv({ cls: "zn-hero-greeting" });
-    left.createEl("div", {
+    left.createDiv( {
       cls: "zn-hero-date",
       text: `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日 · ${getChineseWeekday(now)}`,
     });
@@ -163,7 +163,7 @@ export class ZhinanHomeView extends ItemView {
     left.createEl("h1", {
       text: `${getGreetingByHour(now.getHours())}，${this.plugin.settings.userGreetingName || "探索者"}`,
     });
-    left.createEl("div", {
+    left.createDiv( {
       cls: "zn-muted-small",
       text: `${sceneMeta.name} · ${sceneMeta.focusTip}`,
     });
@@ -176,12 +176,12 @@ export class ZhinanHomeView extends ItemView {
       const opt = sceneSelect.createEl("option", { value: sid, text: SCENE_LABELS[sid].name });
       if (sid === activeScene) opt.selected = true;
     });
-    sceneSelect.addEventListener("change", async () => {
+    sceneSelect.addEventListener("change", () => { void (async () => {
       this.plugin.settings.activeScene = sceneSelect.value as OnboardingPersona;
       await this.plugin.saveSettings();
       new Notice(`已切换首页场景：${SCENE_LABELS[this.plugin.settings.activeScene].name}（不新建文件夹）`);
       this.render();
-    });
+    })(); });
 
     // 皮肤快捷切换
     const themeSelect = rightControls.createEl("select", { cls: "zn-theme-switcher" });
@@ -190,7 +190,7 @@ export class ZhinanHomeView extends ItemView {
       const opt = themeSelect.createEl("option", { value: t.id, text: label });
       if (t.id === activeTheme) opt.selected = true;
     });
-    themeSelect.addEventListener("change", async () => {
+    themeSelect.addEventListener("change", () => { void (async () => {
       const chosen = HOME_THEMES.find((t) => t.id === themeSelect.value);
       if (chosen?.proOnly && !proActive) {
         new Notice("该首页皮肤为 Pro 专业版专属，激活 Pro 即可解锁全部高颜值主题！");
@@ -200,7 +200,7 @@ export class ZhinanHomeView extends ItemView {
       this.plugin.settings.homeTheme = themeSelect.value as HomeThemeId;
       await this.plugin.saveSettings();
       this.render();
-    });
+    })(); });
 
     const wizardTopBtn = rightControls.createEl("button", {
       cls: "zn-icon-btn",
@@ -417,13 +417,13 @@ export class ZhinanHomeView extends ItemView {
       attr: { type: "checkbox" },
     });
     cb.checked = task.completed;
-    cb.addEventListener("change", async () => {
+    cb.addEventListener("change", () => { void (async () => {
       const ok = await toggleTaskInVault(this.app, task);
       if (ok) {
         new Notice(task.completed ? "已恢复为未完成" : "✅ 已同步勾选原笔记待办");
         await this.refresh();
       }
-    });
+    })(); });
 
     const body = row.createDiv({ cls: "zn-task-body" });
     const titleLine = body.createDiv({ cls: "zn-task-text", text: task.text });
@@ -575,12 +575,12 @@ export class ZhinanHomeView extends ItemView {
         attr: { title: "取消置顶" },
         text: "✕",
       });
-      unpinBtn.addEventListener("click", async (e) => {
+      unpinBtn.addEventListener("click", (e) => { void (async () => {
         e.stopPropagation();
         this.plugin.settings.pinnedFiles = this.plugin.settings.pinnedFiles.filter((p) => p !== file.path);
         await this.plugin.saveSettings();
         this.render();
-      });
+      })(); });
     });
   }
 
@@ -623,7 +623,7 @@ export class ZhinanHomeView extends ItemView {
         attr: { title: isPinned ? "取消置顶" : "置顶到首页" },
         text: "📌",
       });
-      pinBtn.addEventListener("click", async (e) => {
+      pinBtn.addEventListener("click", (e) => { void (async () => {
         e.stopPropagation();
         if (isPinned) {
           this.plugin.settings.pinnedFiles = this.plugin.settings.pinnedFiles.filter((p) => p !== file.path);
@@ -632,7 +632,7 @@ export class ZhinanHomeView extends ItemView {
         }
         await this.plugin.saveSettings();
         this.render();
-      });
+      })(); });
     });
   }
 
@@ -675,7 +675,7 @@ export class ZhinanHomeView extends ItemView {
       const opt = folderSel.createEl("option", { value: f, text: f });
       if (f === this.plugin.settings.galleryFolder) opt.selected = true;
     });
-    folderSel.addEventListener("change", async () => {
+    folderSel.addEventListener("change", () => { void (async () => {
       if (!proActive) {
         new Notice("按目录筛选卡片墙为 Pro 专业版功能");
         folderSel.value = "";
@@ -684,7 +684,7 @@ export class ZhinanHomeView extends ItemView {
       this.plugin.settings.galleryFolder = folderSel.value;
       await this.plugin.saveSettings();
       await this.refresh();
-    });
+    })(); });
 
     controls.createSpan({
       cls: `zn-pro-tag ${proActive ? "unlocked" : ""}`,

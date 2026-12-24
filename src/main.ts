@@ -64,11 +64,11 @@ export default class ZhinanWorkbenchPlugin extends Plugin {
             item
               .setTitle("清除自定义图标与颜色")
               .setIcon("eraser")
-              .onClick(async () => {
+              .onClick(() => { void (async () => {
                 delete this.settings.itemStyles[file.path];
                 await this.saveSettings();
                 this.refreshFileExplorerStyles();
-              });
+              })(); });
           });
         }
         if (this.settings.enableCustomSort !== false) {
@@ -97,16 +97,16 @@ export default class ZhinanWorkbenchPlugin extends Plugin {
 
     this.registerEvent(this.app.vault.on("create", () => this.scheduleHomeRefresh()));
     this.registerEvent(
-      this.app.vault.on("modify", async (file) => {
+      this.app.vault.on("modify", (file) => { void (async () => {
         if (file instanceof TFile && file.extension === "md") {
           await this.aiGuard.onFileModified(file);
         }
         this.scheduleHomeRefresh();
-      })
+      })(); })
     );
     this.registerEvent(this.app.vault.on("delete", () => this.scheduleHomeRefresh()));
     this.registerEvent(
-      this.app.vault.on("rename", async (file, oldPath) => {
+      this.app.vault.on("rename", (file, oldPath) => { void (async () => {
         const sChanged = migrateItemStylesOnRename(this.settings.itemStyles, oldPath, file.path);
         const oChanged = migrateCustomSortOnRename(this.settings.customSortOrder, oldPath, file.path);
         if (sChanged || oChanged) {
@@ -114,7 +114,7 @@ export default class ZhinanWorkbenchPlugin extends Plugin {
         }
         this.refreshFileExplorerStyles();
         this.scheduleHomeRefresh();
-      })
+      })(); })
     );
 
     this.app.workspace.onLayoutReady(() => {

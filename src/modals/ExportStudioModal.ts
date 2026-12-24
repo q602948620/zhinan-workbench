@@ -1,4 +1,4 @@
-import { App, Modal, Notice, TFile, normalizePath } from "obsidian";
+import { App, Modal, Notice, Platform, TFile, normalizePath } from "obsidian";
 import type ZhinanWorkbenchPlugin from "../main";
 import { CardAspectRatio, CardThemeId, WechatThemeId } from "../types";
 import { isProActive } from "../services/license";
@@ -102,13 +102,13 @@ export class ExportStudioModal extends Modal {
       const opt = fileSelect.createEl("option", { value: f.path, text: `📄 ${f.basename}` });
       if (this.targetFile && f.path === this.targetFile.path) opt.selected = true;
     });
-    fileSelect.addEventListener("change", async () => {
+    fileSelect.addEventListener("change", () => { void (async () => {
       const chosen = this.app.vault.getAbstractFileByPath(fileSelect.value);
       if (chosen instanceof TFile) {
         await this.loadTargetFile(chosen);
         this.renderStudio();
       }
-    });
+    })(); });
 
     // Tab 切换
     const tabs = topBar.createDiv({ cls: "zn-export-tabs" });
@@ -188,7 +188,7 @@ export class ExportStudioModal extends Modal {
       if (t.proOnly && !proActive) {
         btn.createSpan({ cls: "zn-lock-icon", text: "🔒" });
       }
-      btn.addEventListener("click", async () => {
+      btn.addEventListener("click", () => { void (async () => {
         if (t.proOnly && !proActive) {
           new Notice(`「${t.name}」为 Pro 专业版排版主题，激活 Pro 解锁全部 8 套高颜值主题！`);
           return;
@@ -197,7 +197,7 @@ export class ExportStudioModal extends Modal {
         this.plugin.settings.defaultWechatTheme = t.id;
         await this.plugin.saveSettings();
         this.renderStudio();
-      });
+      })(); });
     });
 
     left.createEl("h4", { text: "智能清洗选项" });
@@ -224,9 +224,9 @@ export class ExportStudioModal extends Modal {
       cls: "zn-btn zn-btn-primary zn-btn-block",
       text: "📋 一键复制富文本（粘贴到公众号 / 飞书）",
     });
-    copyBtn.addEventListener("click", async () => {
+    copyBtn.addEventListener("click", () => { void (async () => {
       await this.copyRichHtmlToClipboard(latestHtml, previewInner);
-    });
+    })(); });
 
     left.createEl("p", {
       cls: "zn-muted-small",
@@ -247,7 +247,12 @@ export class ExportStudioModal extends Modal {
             "text/plain": textBlob,
           }),
         ]);
-        new Notice("✅ 已复制精美富文本！直接到公众号/飞书/知乎编辑器按 Ctrl+V 粘贴即可。", 4500);
+        new Notice(
+          Platform.isMacOS
+            ? "✅ 已复制精美富文本！直接到公众号/飞书/知乎编辑器按 ⌘+V 粘贴即可。"
+            : "✅ 已复制精美富文本！直接到公众号/飞书/知乎编辑器按 Ctrl+V 粘贴即可。",
+          4500
+        );
         return;
       }
     } catch {
@@ -286,13 +291,13 @@ export class ExportStudioModal extends Modal {
         cls: `zn-chip-btn ${this.cardRatio === r.id ? "is-active" : ""}`,
         text: r.label,
       });
-      btn.addEventListener("click", async () => {
+      btn.addEventListener("click", () => { void (async () => {
         this.cardRatio = r.id;
         this.plugin.settings.defaultCardRatio = r.id;
         await this.plugin.saveSettings();
         this.currentSlideIdx = 0;
         this.renderStudio();
-      });
+      })(); });
     });
 
     // 视觉皮肤
@@ -308,7 +313,7 @@ export class ExportStudioModal extends Modal {
       if (t.proOnly && !proActive) {
         btn.createSpan({ cls: "zn-lock-icon", text: "🔒" });
       }
-      btn.addEventListener("click", async () => {
+      btn.addEventListener("click", () => { void (async () => {
         if (t.proOnly && !proActive) {
           new Notice(`「${t.name}」为 Pro 专业版卡片皮肤，激活 Pro 解锁全部 8 套爆款视觉与去水印！`);
           return;
@@ -317,7 +322,7 @@ export class ExportStudioModal extends Modal {
         this.plugin.settings.defaultCardTheme = t.id;
         await this.plugin.saveSettings();
         this.renderStudio();
-      });
+      })(); });
     });
 
     // 封面主标题与分类标签
@@ -398,7 +403,7 @@ export class ExportStudioModal extends Modal {
       this.cardTag = tagInput.value;
       renderCardsNow();
     });
-    wmCb.addEventListener("change", async () => {
+    wmCb.addEventListener("change", () => { void (async () => {
       if (wmCb.checked && !proActive) {
         wmCb.checked = false;
         new Notice("去水印与自定义底部名片为 Pro 专业版功能！");
@@ -407,17 +412,17 @@ export class ExportStudioModal extends Modal {
       this.plugin.settings.removeWatermark = wmCb.checked;
       await this.plugin.saveSettings();
       renderCardsNow();
-    });
+    })(); });
 
     // 导出按钮组
     const saveVaultBtn = left.createEl("button", {
       cls: "zn-btn zn-btn-primary zn-btn-block",
       text: "💾 保存全部卡片到知识库（电脑/手机通用）",
     });
-    saveVaultBtn.addEventListener("click", async () => {
+    saveVaultBtn.addEventListener("click", () => { void (async () => {
       if (this.slides.length === 0) return;
       await this.saveSlidesToVault();
-    });
+    })(); });
 
     const dlBtn = left.createEl("button", {
       cls: "zn-btn zn-btn-secondary zn-btn-block",
@@ -426,7 +431,11 @@ export class ExportStudioModal extends Modal {
     dlBtn.addEventListener("click", () => {
       const slide = this.slides[this.currentSlideIdx];
       if (!slide) return;
-      const a = document.createElement("a");
+      if (Platform.isMobile) {
+        void this.saveSlidesToVault();
+        return;
+      }
+      const a = createEl("a");
       a.href = slide.dataUrl;
       a.download = `${(this.cardTitle || "card").replace(/[\\/:*?"<>|]/g, "_")}_${String(slide.pageNumber).padStart(2, "0")}.png`;
       a.click();

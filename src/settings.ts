@@ -60,16 +60,16 @@ export class ZhinanSettingTab extends PluginSettingTab {
         text
           .setPlaceholder("ZNWB-XXXX-XXXX-XXXX")
           .setValue(this.plugin.settings.licenseKey)
-          .onChange(async (value) => {
+          .onChange((value) => { void (async () => {
             this.plugin.settings.licenseKey = value.trim();
             await this.plugin.saveSettings();
-          })
+          })(); })
       )
       .addButton((btn) =>
         btn
           .setButtonText(proActive ? "重新校验" : "立即激活 Pro")
           .setCta()
-          .onClick(async () => {
+          .onClick(() => { void (async () => {
             btn.setDisabled(true);
             btn.setButtonText("校验中...");
             const res = await verifyLicenseOnline(
@@ -92,7 +92,7 @@ export class ZhinanSettingTab extends PluginSettingTab {
               btn.setDisabled(false);
               btn.setButtonText("立即激活 Pro");
             }
-          })
+          })(); })
       );
 
     if (proActive) {
@@ -107,7 +107,7 @@ export class ZhinanSettingTab extends PluginSettingTab {
           btn
             .setButtonText("解绑当前设备 / 退出 Pro")
             .setWarning()
-            .onClick(async () => {
+            .onClick(() => { void (async () => {
               const res = await deactivateDeviceOnline(this.plugin.settings);
               this.plugin.settings.licensePlan = "free";
               this.plugin.settings.licenseVerifiedAt = 0;
@@ -115,7 +115,7 @@ export class ZhinanSettingTab extends PluginSettingTab {
               new Notice(res.message);
               this.plugin.refreshHomeViews();
               this.display();
-            })
+            })(); })
         );
     } else {
       new Setting(containerEl)
@@ -139,10 +139,10 @@ export class ZhinanSettingTab extends PluginSettingTab {
       .setName("启动 Obsidian 时自动打开指南智能首页")
       .setDesc("每次打开知识库直接看到今日日历、待办与最近笔记，一目了然。")
       .addToggle((toggle) =>
-        toggle.setValue(this.plugin.settings.openHomeOnStartup).onChange(async (value) => {
+        toggle.setValue(this.plugin.settings.openHomeOnStartup).onChange((value) => { void (async () => {
           this.plugin.settings.openHomeOnStartup = value;
           await this.plugin.saveSettings();
-        })
+        })(); })
       );
 
     new Setting(containerEl)
@@ -154,7 +154,7 @@ export class ZhinanSettingTab extends PluginSettingTab {
           dd.addOption(t.id, `${t.name}${suffix} - ${t.description}`);
         });
         dd.setValue(this.plugin.settings.homeTheme);
-        dd.onChange(async (value) => {
+        dd.onChange((value) => { void (async () => {
           const chosen = HOME_THEMES.find((t) => t.id === value);
           if (chosen?.proOnly && !proActive) {
             new Notice("该皮肤为 Pro 专业版专属，激活 Pro 后即可一键切换！");
@@ -164,7 +164,7 @@ export class ZhinanSettingTab extends PluginSettingTab {
           this.plugin.settings.homeTheme = value as HomeThemeId;
           await this.plugin.saveSettings();
           this.plugin.refreshHomeViews();
-        });
+        })(); });
       });
 
     new Setting(containerEl)
@@ -174,11 +174,11 @@ export class ZhinanSettingTab extends PluginSettingTab {
         text
           .setPlaceholder("https://images.unsplash.com/...")
           .setValue(this.plugin.settings.customWallpaperUrl)
-          .onChange(async (value) => {
+          .onChange((value) => { void (async () => {
             this.plugin.settings.customWallpaperUrl = value.trim();
             await this.plugin.saveSettings();
             this.plugin.refreshHomeViews();
-          })
+          })(); })
       );
 
     new Setting(containerEl)
@@ -188,11 +188,11 @@ export class ZhinanSettingTab extends PluginSettingTab {
         text
           .setPlaceholder("探索者")
           .setValue(this.plugin.settings.userGreetingName)
-          .onChange(async (value) => {
+          .onChange((value) => { void (async () => {
             this.plugin.settings.userGreetingName = value.trim() || "探索者";
             await this.plugin.saveSettings();
             this.plugin.refreshHomeViews();
-          })
+          })(); })
       );
 
     new Setting(containerEl)
@@ -202,10 +202,10 @@ export class ZhinanSettingTab extends PluginSettingTab {
         text
           .setPlaceholder("10-每日日记")
           .setValue(this.plugin.settings.dailyNotesFolder)
-          .onChange(async (value) => {
+          .onChange((value) => { void (async () => {
             this.plugin.settings.dailyNotesFolder = value.trim() || "10-每日日记";
             await this.plugin.saveSettings();
-          })
+          })(); })
       );
 
     new Setting(containerEl)
@@ -215,10 +215,10 @@ export class ZhinanSettingTab extends PluginSettingTab {
         text
           .setPlaceholder("00-收件箱/闪念记录.md")
           .setValue(this.plugin.settings.inboxFilePath)
-          .onChange(async (value) => {
+          .onChange((value) => { void (async () => {
             this.plugin.settings.inboxFilePath = value.trim() || "00-收件箱/闪念记录.md";
             await this.plugin.saveSettings();
-          })
+          })(); })
       );
 
     new Setting(containerEl)
@@ -228,11 +228,11 @@ export class ZhinanSettingTab extends PluginSettingTab {
         text
           .setPlaceholder("留空代表全库")
           .setValue(this.plugin.settings.galleryFolder)
-          .onChange(async (value) => {
+          .onChange((value) => { void (async () => {
             this.plugin.settings.galleryFolder = value.trim();
             await this.plugin.saveSettings();
             this.plugin.refreshHomeViews();
-          })
+          })(); })
       );
 
     // 模块开关
@@ -251,11 +251,11 @@ export class ZhinanSettingTab extends PluginSettingTab {
         .setName(name)
         .setDesc(desc)
         .addToggle((toggle) =>
-          toggle.setValue(this.plugin.settings.showWidgets[key]).onChange(async (val) => {
+          toggle.setValue(this.plugin.settings.showWidgets[key]).onChange((val) => { void (async () => {
             this.plugin.settings.showWidgets[key] = val;
             await this.plugin.saveSettings();
             this.plugin.refreshHomeViews();
-          })
+          })(); })
         );
     });
 
@@ -266,11 +266,11 @@ export class ZhinanSettingTab extends PluginSettingTab {
       .setName("启用左侧文件/文件夹图标与彩虹配色")
       .setDesc("右键左侧任意文件夹或笔记，选择「设置图标与颜色（指南工作台）」即可个性化装扮，不改动原文件。")
       .addToggle((toggle) =>
-        toggle.setValue(this.plugin.settings.enableFileStyles !== false).onChange(async (value) => {
+        toggle.setValue(this.plugin.settings.enableFileStyles !== false).onChange((value) => { void (async () => {
           this.plugin.settings.enableFileStyles = value;
           await this.plugin.saveSettings();
           this.plugin.refreshFileExplorerStyles();
-        })
+        })(); })
       );
 
     const styledCount = Object.keys(this.plugin.settings.itemStyles || {}).length;
@@ -282,13 +282,13 @@ export class ZhinanSettingTab extends PluginSettingTab {
           btn
             .setButtonText("全部恢复默认")
             .setWarning()
-            .onClick(async () => {
+            .onClick(() => { void (async () => {
               this.plugin.settings.itemStyles = {};
               await this.plugin.saveSettings();
               this.plugin.refreshFileExplorerStyles();
               new Notice("已清除全部侧边栏自定义图标与颜色。");
               this.display();
-            })
+            })(); })
         );
     }
 
@@ -296,11 +296,11 @@ export class ZhinanSettingTab extends PluginSettingTab {
       .setName("启用左侧文件夹与笔记自由拖动排序（免费功能）")
       .setDesc("同级拖动时：拖在左半边（蓝色横线）= 自由上下排序；拖到文件夹右半边（亮起「📥 迁入」徽标）= 迁入该文件夹，全程绝不自动展开干扰！也支持右键置顶/上移/下移。")
       .addToggle((toggle) =>
-        toggle.setValue(this.plugin.settings.enableCustomSort !== false).onChange(async (value) => {
+        toggle.setValue(this.plugin.settings.enableCustomSort !== false).onChange((value) => { void (async () => {
           this.plugin.settings.enableCustomSort = value;
           await this.plugin.saveSettings();
           this.plugin.refreshFileExplorerStyles();
-        })
+        })(); })
       );
 
     const sortedDirCount = Object.keys(this.plugin.settings.customSortOrder || {}).length;
@@ -312,13 +312,13 @@ export class ZhinanSettingTab extends PluginSettingTab {
           btn
             .setButtonText("全部恢复默认排序")
             .setWarning()
-            .onClick(async () => {
+            .onClick(() => { void (async () => {
               this.plugin.settings.customSortOrder = {};
               await this.plugin.saveSettings();
               this.plugin.refreshFileExplorerStyles();
               new Notice("已恢复全部目录的默认排序。");
               this.display();
-            })
+            })(); })
         );
     }
 
@@ -326,20 +326,20 @@ export class ZhinanSettingTab extends PluginSettingTab {
       .setName("启用全中文 `/` 斜杠快捷菜单")
       .setDesc("在编辑区输入 `/` 呼出中文命令菜单，支持拼音首字母过滤（如 `/ts` 提示框、`/bg` 表格、`/db` 待办）。")
       .addToggle((toggle) =>
-        toggle.setValue(this.plugin.settings.enableSlashMenu).onChange(async (value) => {
+        toggle.setValue(this.plugin.settings.enableSlashMenu).onChange((value) => { void (async () => {
           this.plugin.settings.enableSlashMenu = value;
           await this.plugin.saveSettings();
-        })
+        })(); })
       );
 
     new Setting(containerEl)
       .setName("启用划词悬浮格式工具栏")
       .setDesc("选中文字自动弹出类似飞书/Word 的悬浮栏，一键加粗、高亮、转待办、插提示框与双链。")
       .addToggle((toggle) =>
-        toggle.setValue(this.plugin.settings.enableFloatingToolbar).onChange(async (value) => {
+        toggle.setValue(this.plugin.settings.enableFloatingToolbar).onChange((value) => { void (async () => {
           this.plugin.settings.enableFloatingToolbar = value;
           await this.plugin.saveSettings();
-        })
+        })(); })
       );
 
     // ========== 四、公众号与小红书卡片导出工坊 ==========
@@ -352,10 +352,10 @@ export class ZhinanSettingTab extends PluginSettingTab {
         text
           .setPlaceholder("obsidian指南")
           .setValue(this.plugin.settings.exportAuthorName)
-          .onChange(async (value) => {
+          .onChange((value) => { void (async () => {
             this.plugin.settings.exportAuthorName = value.trim() || "obsidian指南";
             await this.plugin.saveSettings();
-          })
+          })(); })
       );
 
     new Setting(containerEl)
@@ -365,10 +365,10 @@ export class ZhinanSettingTab extends PluginSettingTab {
         text
           .setPlaceholder("用 Obsidian 打造个人知识库")
           .setValue(this.plugin.settings.exportAuthorSubtitle)
-          .onChange(async (value) => {
+          .onChange((value) => { void (async () => {
             this.plugin.settings.exportAuthorSubtitle = value.trim();
             await this.plugin.saveSettings();
-          })
+          })(); })
       );
 
     new Setting(containerEl)
@@ -378,17 +378,17 @@ export class ZhinanSettingTab extends PluginSettingTab {
         text
           .setPlaceholder("99-导出卡片")
           .setValue(this.plugin.settings.exportCardFolder)
-          .onChange(async (value) => {
+          .onChange((value) => { void (async () => {
             this.plugin.settings.exportCardFolder = value.trim() || "99-导出卡片";
             await this.plugin.saveSettings();
-          })
+          })(); })
       );
 
     new Setting(containerEl)
       .setName("去除导出卡片角标水印 [Pro]")
       .setDesc("免费版卡片右下角带有轻量「由 指南工作台 生成」小字；Pro 版可开启纯净无水印模式。")
       .addToggle((toggle) =>
-        toggle.setValue(this.plugin.settings.removeWatermark && proActive).onChange(async (value) => {
+        toggle.setValue(this.plugin.settings.removeWatermark && proActive).onChange((value) => { void (async () => {
           if (value && !proActive) {
             new Notice("去水印为 Pro 专业版功能，激活 Pro 后即可开启。");
             toggle.setValue(false);
@@ -396,7 +396,7 @@ export class ZhinanSettingTab extends PluginSettingTab {
           }
           this.plugin.settings.removeWatermark = value;
           await this.plugin.saveSettings();
-        })
+        })(); })
       );
 
     // 重新打开新手向导与安全后悔药
@@ -409,10 +409,10 @@ export class ZhinanSettingTab extends PluginSettingTab {
         text
           .setPlaceholder("指南工作台空间")
           .setValue(this.plugin.settings.templateInstallRoot || "指南工作台空间")
-          .onChange(async (value) => {
+          .onChange((value) => { void (async () => {
             this.plugin.settings.templateInstallRoot = value.trim();
             await this.plugin.saveSettings();
-          })
+          })(); })
       );
 
     new Setting(containerEl)
@@ -438,7 +438,7 @@ export class ZhinanSettingTab extends PluginSettingTab {
         btn
           .setButtonText("安全清理示例")
           .setWarning()
-          .onClick(async () => {
+          .onClick(() => { void (async () => {
             const res = await cleanupWizardArtifacts(this.app, this.plugin.settings.wizardArtifacts);
             await this.plugin.saveSettings();
             new Notice(
@@ -447,7 +447,7 @@ export class ZhinanSettingTab extends PluginSettingTab {
             );
             this.plugin.refreshHomeViews();
             this.display();
-          })
+          })(); })
       );
   }
 }

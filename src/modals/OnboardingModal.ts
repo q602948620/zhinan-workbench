@@ -27,7 +27,7 @@ export class OnboardingModal extends Modal {
 
     const noteCount = this.app.vault.getMarkdownFiles().length;
     const header = contentEl.createDiv({ cls: "zn-modal-header" });
-    header.createEl("div", { cls: "zn-badge-pill", text: "指南工作台 · 3 分钟无痛开箱" });
+    header.createDiv( { cls: "zn-badge-pill", text: "指南工作台 · 3 分钟无痛开箱" });
     header.createEl("h2", { text: "选择你的工作台场景模式" });
     header.createEl("p", {
       cls: "zn-muted",
@@ -49,8 +49,8 @@ export class OnboardingModal extends Modal {
         cls: `zn-persona-card ${this.selectedPersona === pid ? "is-selected" : ""}`,
       });
       cardEls[pid] = card;
-      card.createEl("div", { cls: "zn-persona-title", text: bp.title });
-      card.createEl("div", { cls: "zn-persona-sub", text: bp.subtitle });
+      card.createDiv( { cls: "zn-persona-title", text: bp.title });
+      card.createDiv( { cls: "zn-persona-sub", text: bp.subtitle });
       card.addEventListener("click", () => {
         this.selectedPersona = pid;
         Object.entries(cardEls).forEach(([k, el]) => el.toggleClass("is-selected", k === pid));
@@ -67,7 +67,7 @@ export class OnboardingModal extends Modal {
     const bp = PERSONA_BLUEPRINTS[this.selectedPersona];
     const rootName = this.plugin.settings.templateInstallRoot || "指南工作台空间";
 
-    box.createEl("div", { cls: "zn-preview-title", text: "目录处理方式（保护你的左侧目录树）：" });
+    box.createDiv( { cls: "zn-preview-title", text: "目录处理方式（保护你的左侧目录树）：" });
     const sel = box.createEl("select", { cls: "zn-select zn-input" });
     sel.createEl("option", { value: "none", text: "🛡️ 零侵入模式（推荐老库）：只切换首页场景，不新建任何文件夹" });
     sel.createEl("option", { value: "sandbox", text: `📦 独立收纳模式（推荐试玩）：统一放进「${rootName}/${bp.folderSlug}」下，根目录不乱` });
@@ -80,7 +80,7 @@ export class OnboardingModal extends Modal {
     });
 
     if (this.folderMode === "none") {
-      box.createEl("div", {
+      box.createDiv( {
         cls: "zn-muted-small",
         text: "✨ 零新建文件：你可以随时在首页顶部自由切换不同场景视图，日记与闪念目录只会在你真正点击记录时才按需创建。",
       });
@@ -90,7 +90,7 @@ export class OnboardingModal extends Modal {
       bp.folders.forEach((f) => {
         list.createSpan({ cls: "zn-folder-chip", text: `📁 ${targetRoot ? `${targetRoot}/${f}` : f}` });
       });
-      box.createEl("div", {
+      box.createDiv( {
         cls: "zn-muted-small",
         text: "💡 插件会自动记录本次新建的示例目录，如试完不想要，可在「插件设置」里一键安全撤销清理。",
       });
@@ -100,15 +100,15 @@ export class OnboardingModal extends Modal {
   private renderFooter(contentEl: HTMLElement): void {
     const footer = contentEl.createDiv({ cls: "zn-modal-footer" });
     const cancelBtn = footer.createEl("button", { cls: "zn-btn zn-btn-ghost", text: "暂不设置，直接进首页" });
-    cancelBtn.addEventListener("click", async () => {
+    cancelBtn.addEventListener("click", () => { void (async () => {
       this.plugin.settings.hasCompletedOnboarding = true;
       await this.plugin.saveSettings();
       this.close();
       await this.plugin.activateHomeView();
-    });
+    })(); });
 
     const applyBtn = footer.createEl("button", { cls: "zn-btn zn-btn-primary", text: "应用配置并打开智能首页" });
-    applyBtn.addEventListener("click", async () => {
+    applyBtn.addEventListener("click", () => { void (async () => {
       applyBtn.disabled = true;
       try {
         const bp = PERSONA_BLUEPRINTS[this.selectedPersona];
@@ -135,7 +135,7 @@ export class OnboardingModal extends Modal {
         new Notice(`应用失败：${err instanceof Error ? err.message : String(err)}`);
         applyBtn.disabled = false;
       }
-    });
+    })(); });
   }
 
   onClose(): void { this.contentEl.empty(); }

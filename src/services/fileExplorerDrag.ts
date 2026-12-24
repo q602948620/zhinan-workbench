@@ -1,4 +1,4 @@
-import { Notice } from "obsidian";
+import { Notice, Platform } from "obsidian";
 import type ZhinanWorkbenchPlugin from "../main";
 import { getParentPath, moveSiblingByAction, reorderSiblings } from "./customSortLogic";
 import { applyCustomSortToDom, getGroupVisiblePaths, NAV_TITLE_SEL } from "./fileExplorerSort";
@@ -15,6 +15,7 @@ function isInsideNav(nav: HTMLElement | null, e: DragEvent): boolean {
 }
 
 export function registerFileExplorerDragSort(plugin: ZhinanWorkbenchPlugin): void {
+  if (Platform.isMobile) return;
   let dragPath = "", dragIsFolder = false, dragGroup: HTMLElement | null = null, navBox: HTMLElement | null = null;
   let activeEl: HTMLElement | null = null, pending: DropIntent | null = null;
   const clearMark = () => { activeEl?.removeClass("zn-drop-before", "zn-drop-after", "zn-drop-into"); activeEl = null; pending = null; };

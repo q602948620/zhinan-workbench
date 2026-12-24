@@ -62,7 +62,7 @@ export async function cleanupWizardArtifacts(
     if (!(f instanceof TFile)) continue;
     const current = await app.vault.read(f);
     if (computeContentHash(current) === entry.contentHash) {
-      await app.vault.delete(f);
+      await app.fileManager.trashFile(f);
       summary.deletedFiles.push(entry.path);
     } else {
       summary.keptModifiedFiles.push(entry.path);
@@ -75,7 +75,7 @@ export async function cleanupWizardArtifacts(
     const folder = app.vault.getAbstractFileByPath(folderPath);
     if (!(folder instanceof TFolder)) continue;
     if (folder.children.length === 0) {
-      await app.vault.delete(folder);
+      await app.fileManager.trashFile(folder);
       summary.deletedFolders.push(folderPath);
     } else {
       summary.keptNonEmptyFolders.push(folderPath);

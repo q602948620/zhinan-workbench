@@ -39,7 +39,7 @@ export class ZhinanAIHubView extends ItemView {
     const shell = container.createDiv({ cls: "zn-bigcal-shell" });
     const hero = shell.createDiv({ cls: "zn-ai-hub-hero" });
     const left = hero.createDiv();
-    left.createEl("div", { cls: "zn-badge-pill", text: "🤖 适配 WorkBuddy / Claude Code / Antigravity" });
+    left.createDiv( { cls: "zn-badge-pill", text: "🤖 适配 WorkBuddy / Claude Code / Antigravity" });
     left.createEl("h2", { text: "AI 协作专栏 · 你的知识库安全护栏与增效台" });
     left.createEl("p", {
       cls: "zn-muted",

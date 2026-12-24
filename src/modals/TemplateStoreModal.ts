@@ -20,7 +20,7 @@ export class TemplateStoreModal extends Modal {
     const proActive = isProActive(this.plugin.settings);
 
     const header = contentEl.createDiv({ cls: "zn-modal-header" });
-    header.createEl("div", { cls: "zn-badge-pill", text: "指南工作台 · 云端场景模板商店" });
+    header.createDiv( { cls: "zn-badge-pill", text: "指南工作台 · 云端场景模板商店" });
     header.createEl("h2", { text: "📦 一键安装精选知识库场景包" });
     header.createEl("p", {
       cls: "zn-muted",
@@ -34,10 +34,10 @@ export class TemplateStoreModal extends Modal {
       attr: { type: "text", placeholder: "指南工作台空间（留空则放根目录）" },
       value: this.plugin.settings.templateInstallRoot || "指南工作台空间",
     });
-    rootInput.addEventListener("change", async () => {
+    rootInput.addEventListener("change", () => { void (async () => {
       this.plugin.settings.templateInstallRoot = rootInput.value.trim();
       await this.plugin.saveSettings();
-    });
+    })(); });
 
     const listEl = contentEl.createDiv({ cls: "zn-template-grid" });
     const loading = listEl.createDiv({ cls: "zn-muted", text: "正在加载精选场景包..." });
@@ -75,7 +75,7 @@ export class TemplateStoreModal extends Modal {
       text: pack.proOnly && !proActive ? "💎 解锁 Pro 一键安装" : "一键安全安装到当前库",
     });
 
-    btn.addEventListener("click", async () => {
+    btn.addEventListener("click", () => { void (async () => {
       if (pack.proOnly && !proActive) {
         new Notice("该场景包为 Pro 专属，请在设置中激活 Pro 激活码即可解锁！");
         window.open(this.plugin.settings.purchaseUrl || "https://afdian.com/a/obsidianzhinan", "_blank");
@@ -107,7 +107,7 @@ export class TemplateStoreModal extends Modal {
         btn.disabled = false;
         btn.setText("一键安全安装到当前库");
       }
-    });
+    })(); });
   }
 
   onClose(): void {

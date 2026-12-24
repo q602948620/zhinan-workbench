@@ -133,7 +133,7 @@ export class FileExplorerStyleController {
       if (existingIcon) {
         if (existingIcon.textContent !== style.icon) existingIcon.textContent = style.icon;
       } else {
-        const iconSpan = document.createElement("span");
+        const iconSpan = createEl("span");
         iconSpan.className = "zn-nav-icon";
         iconSpan.textContent = style.icon;
         contentEl.parentElement?.insertBefore(iconSpan, contentEl);

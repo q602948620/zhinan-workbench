@@ -53,13 +53,13 @@ export async function renderAIReviewTab(
 
     const foot = body.createDiv({ cls: "zn-review-actions" });
     const doneBtn = foot.createEl("button", { cls: "zn-btn zn-btn-primary zn-btn-sm", text: "✅ 已内化" });
-    doneBtn.addEventListener("click", async (e) => {
+    doneBtn.addEventListener("click", (e) => { void (async () => {
       e.stopPropagation();
       const raw = await plugin.app.vault.read(file);
       await plugin.app.vault.modify(file, markReviewCompleted(raw));
       new Notice(`✅ 已将「${file.basename}」标记为已内化！`);
       onRefresh();
-    });
+    })(); });
 
     const openBtn = foot.createEl("button", { cls: "zn-btn zn-btn-secondary zn-btn-sm", text: "📝 精读" });
     openBtn.addEventListener("click", (e) => {
@@ -68,12 +68,12 @@ export async function renderAIReviewTab(
     });
 
     const delBtn = foot.createEl("button", { cls: "zn-btn zn-btn-ghost zn-btn-sm", text: "🗑️" });
-    delBtn.addEventListener("click", async (e) => {
+    delBtn.addEventListener("click", (e) => { void (async () => {
       e.stopPropagation();
       await plugin.app.vault.trash(file, true);
       new Notice(`已将废稿「${file.basename}」安全移至系统回收站`);
       onRefresh();
-    });
+    })(); });
   }
 
   if (!proActive && files.length > 3) {

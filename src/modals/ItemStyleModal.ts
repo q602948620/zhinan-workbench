@@ -175,16 +175,16 @@ export class ItemStyleModal extends Modal {
 
     const footer = contentEl.createDiv({ cls: "zn-modal-footer" });
     const clearBtn = footer.createEl("button", { cls: "zn-btn zn-btn-ghost", text: "恢复默认" });
-    clearBtn.addEventListener("click", async () => {
+    clearBtn.addEventListener("click", () => { void (async () => {
       delete this.plugin.settings.itemStyles[this.file.path];
       await this.plugin.saveSettings();
       this.plugin.refreshFileExplorerStyles();
       new Notice("已恢复默认外观");
       this.close();
-    });
+    })(); });
 
     const saveBtn = footer.createEl("button", { cls: "zn-btn zn-btn-primary", text: "立即应用样式" });
-    saveBtn.addEventListener("click", async () => {
+    saveBtn.addEventListener("click", () => { void (async () => {
       const finalStyle: FileItemStyle = {
         icon: this.draft.icon || undefined,
         textColor: this.draft.textColor || undefined,
@@ -200,7 +200,7 @@ export class ItemStyleModal extends Modal {
       this.plugin.refreshFileExplorerStyles();
       new Notice("✨ 已应用自定义图标与颜色！");
       this.close();
-    });
+    })(); });
   }
 
   onClose(): void { this.contentEl.empty(); }

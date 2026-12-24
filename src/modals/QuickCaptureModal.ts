@@ -1,4 +1,4 @@
-import { App, Modal, Notice, TFile, normalizePath } from "obsidian";
+import { App, Modal, Notice, Platform, TFile, normalizePath } from "obsidian";
 import type ZhinanWorkbenchPlugin from "../main";
 import { formatDateYYYYMMDD, formatTimeHHMM } from "../utils/pinyin";
 
@@ -56,7 +56,8 @@ export class QuickCaptureModal extends Modal {
     const cancelBtn = footer.createEl("button", { cls: "zn-btn zn-btn-ghost", text: "取消" });
     cancelBtn.addEventListener("click", () => this.close());
 
-    const saveBtn = footer.createEl("button", { cls: "zn-btn zn-btn-primary", text: "立即保存 (Ctrl+Enter)" });
+    const saveLabel = Platform.isMobile ? "立即保存" : Platform.isMacOS ? "立即保存 (⌘+Enter)" : "立即保存 (Ctrl+Enter)";
+    const saveBtn = footer.createEl("button", { cls: "zn-btn zn-btn-primary", text: saveLabel });
 
     const doSave = async () => {
       const content = textarea.value.trim();
@@ -107,7 +108,7 @@ export class QuickCaptureModal extends Modal {
       }
     });
 
-    setTimeout(() => textarea.focus(), 40);
+    window.setTimeout(() => textarea.focus(), 40);
   }
 
   private async appendToFile(filePath: string, line: string, dailyDate?: string): Promise<void> {

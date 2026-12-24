@@ -33,7 +33,7 @@ export class ProUpgradeModal extends Modal {
     contentEl.addClass("zn-modal", "zn-pro-upgrade-modal");
 
     const hero = contentEl.createDiv({ cls: "zn-pro-hero" });
-    hero.createEl("div", { cls: "zn-pro-pill", text: "💎 指南工作台 Pro 专业版 · 一次买断 · 持续更新新增内容 · 3 设备通用" });
+    hero.createDiv( { cls: "zn-pro-pill", text: "💎 指南工作台 Pro 专业版 · 一次买断 · 持续更新新增内容 · 3 设备通用" });
     hero.createEl("h2", {
       text: this.triggerFeature ? `解锁「${this.triggerFeature}」及全部 Pro 生产力` : "把毛坯房 Obsidian 升级为高颜值中文工作台",
     });
@@ -59,7 +59,7 @@ export class ProUpgradeModal extends Modal {
 
   private renderActivationBox(contentEl: HTMLElement): void {
     const box = contentEl.createDiv({ cls: "zn-pro-activate-box" });
-    box.createEl("div", {
+    box.createDiv( {
       cls: "zn-preview-title",
       text: "已有激活码？直接在此粘贴立即解锁（无需退出当前页面）：",
     });
@@ -77,7 +77,7 @@ export class ProUpgradeModal extends Modal {
     });
 
     const activateBtn = row.createEl("button", { cls: "zn-btn zn-btn-primary", text: "立即激活" });
-    activateBtn.addEventListener("click", async () => {
+    activateBtn.addEventListener("click", () => { void (async () => {
       activateBtn.disabled = true;
       activateBtn.setText("校验中...");
       const res = await verifyLicenseOnline(this.plugin.settings, input.value, this.plugin.manifest.version);
@@ -98,7 +98,7 @@ export class ProUpgradeModal extends Modal {
         activateBtn.disabled = false;
         activateBtn.setText("立即激活");
       }
-    });
+    })(); });
 
     const footer = contentEl.createDiv({ cls: "zn-modal-footer" });
     const closeBtn = footer.createEl("button", { cls: "zn-btn zn-btn-ghost", text: "继续使用免费版" });

@@ -24,11 +24,11 @@ export function renderAIGuardTab(
   });
 
   const snapBtn = bar.createEl("button", { cls: "zn-btn zn-btn-primary zn-btn-sm", text: "📸 给全库拍安全快照" });
-  snapBtn.addEventListener("click", async () => {
+  snapBtn.addEventListener("click", () => { void (async () => {
     const count = await guard.takeVaultSnapshot();
     new Notice(`📸 已为全库 ${count} 篇笔记建立安全基线快照！现在可以放心让 WorkBuddy 干活了。`, 4500);
     onRefresh();
-  });
+  })(); });
 
   if (changes.length === 0) {
     const empty = container.createDiv({ cls: "zn-card zn-empty-state" });
@@ -85,12 +85,12 @@ function renderDiffPanel(
     cls: `zn-btn zn-btn-sm ${proActive ? "zn-btn-primary" : "zn-btn-pro"}`,
     text: proActive ? "↩️ 一键回滚原样" : "💎 一键回滚 [Pro]",
   });
-  rollbackBtn.addEventListener("click", async () => {
+  rollbackBtn.addEventListener("click", () => { void (async () => {
     if (!proActive) return plugin.openProUpgrade("AI 改动一键回滚保险箱", onRefresh);
     const ok = await plugin.aiGuard.rollbackChange(rec.path);
     if (ok) new Notice(`↩️ 已将「${rec.basename}」安全恢复到 AI 改动前的快照！`, 4000);
     onRefresh();
-  });
+  })(); });
 
   if (rec.yamlIssue) {
     pane.createDiv({ cls: "zn-yaml-warn-box", text: `🚨 检测到 YAML 元数据异常：${rec.yamlIssue}。建议点击上方「一键回滚」或打开笔记修正 --- 分隔线。` });

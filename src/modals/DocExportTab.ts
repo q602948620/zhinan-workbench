@@ -131,7 +131,7 @@ function attachChapterAndActionHandlers(d: HandlerDeps): void {
     cls: `zn-btn zn-btn-block ${d.ctx.proActive ? "zn-btn-primary" : "zn-btn-pro"}`,
     text: d.ctx.proActive ? "📘 一键导出精致 Word 文档 (.doc)" : "💎 解锁 Pro 导出精致 Word 文档",
   });
-  wordBtn.addEventListener("click", async () => {
+  wordBtn.addEventListener("click", () => { void (async () => {
     if (!d.ctx.proActive) return d.ctx.plugin.openProUpgrade("精致 Word 文档导出", d.ctx.onUnlockRefresh);
     const opts = d.getExportOpts();
     if (opts.selectedChapters.length === 0) return new Notice("请至少勾选 1 个章节！");
@@ -152,13 +152,13 @@ function attachChapterAndActionHandlers(d: HandlerDeps): void {
       return;
     }
     const blob = new Blob([wordContent], { type: "application/msword;charset=utf-8" });
-    const a = document.createElement("a");
+    const a = createEl("a");
     a.href = URL.createObjectURL(blob);
     a.download = `${safeName}.doc`;
     a.click();
     window.setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     new Notice(`✅ 已下载并保存到「${outPath}」（Word / WPS 直接双击可编辑）！`, 5000);
-  });
+  })(); });
 
   const pdfBtn = d.left.createEl("button", {
     cls: `zn-btn zn-btn-block ${d.ctx.proActive ? "zn-btn-secondary" : "zn-btn-pro"}`,

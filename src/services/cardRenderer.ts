@@ -397,7 +397,7 @@ export function renderMarkdownToCards(rawMarkdown: string, opts: CardRenderOptio
   }
 
   // 测量画布
-  const measureCanvas = document.createElement("canvas");
+  const measureCanvas = createEl("canvas");
   measureCanvas.width = CARD_WIDTH;
   measureCanvas.height = 100;
   const mCtx = measureCanvas.getContext("2d");
@@ -427,7 +427,7 @@ export function renderMarkdownToCards(rawMarkdown: string, opts: CardRenderOptio
       ? Math.max(1080, OUTER_PAD * 2 + coverHeaderH + contentSumH + footerH + 70)
       : fixedHeight;
 
-    const canvas = document.createElement("canvas");
+    const canvas = createEl("canvas");
     canvas.width = CARD_WIDTH;
     canvas.height = canvasHeight;
     const ctx = canvas.getContext("2d");

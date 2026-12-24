@@ -129,7 +129,7 @@ export class ZhinanKanbanView extends ItemView {
       colEl.addClass("is-drag-over");
     });
     colEl.addEventListener("dragleave", () => colEl.removeClass("is-drag-over"));
-    colEl.addEventListener("drop", async (e) => {
+    colEl.addEventListener("drop", (e) => { void (async () => {
       e.preventDefault();
       colEl.removeClass("is-drag-over");
       if (!proActive) {
@@ -139,7 +139,7 @@ export class ZhinanKanbanView extends ItemView {
       const droppedPath = this.draggingPath || e.dataTransfer?.getData("text/plain");
       this.draggingPath = null;
       if (droppedPath) await this.moveFileToStatus(droppedPath, col.id);
-    });
+    })(); });
 
     const head = colEl.createDiv({ cls: "zn-kanban-col-head" });
     head.style.borderTopColor = col.color;

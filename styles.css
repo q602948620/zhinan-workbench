@@ -721,3 +721,27 @@ button.zn-bigcal-add-btn:hover { background: rgba(37, 99, 235, 0.14) !important;
   height: 0;
   border: 0;
 }
+
+/* ===== 移动端（iOS / Android）窄屏与触控安全区适配 ===== */
+.is-mobile .zn-home-shell {
+  padding: 14px 12px calc(24px + env(safe-area-inset-bottom, 0px)) !important;
+}
+.is-mobile .zn-modal {
+  padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+}
+.is-mobile .zn-nav-dock {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+.is-mobile .zn-heatmap-grid {
+  grid-template-columns: repeat(10, 1fr) !important;
+}
+.is-mobile button.zn-btn {
+  min-height: 40px;
+}
+.is-mobile .zn-floating-toolbar {
+  max-width: calc(100vw - 20px);
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  -webkit-overflow-scrolling: touch;
+}
