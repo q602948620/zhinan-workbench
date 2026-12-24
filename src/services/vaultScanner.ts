@@ -204,7 +204,7 @@ export async function scanVaultSnapshot(app: App, galleryFolderFilter = ""): Pro
     }
 
     const cache = app.metadataCache.getFileCache(file);
-    const fm = cache?.frontmatter as Record<string, unknown> | undefined;
+    const fm = cache?.frontmatter;
     const fmDate: unknown = fm?.date ?? fm?.created ?? fm?.["创建日期"] ?? fm?.["日期"];
 
     const { dateKey, dateSource } = extractDateKeyFromNote(file.basename, fmDate, file.stat.ctime);

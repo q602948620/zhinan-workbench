@@ -1,7 +1,7 @@
 {
   "id": "zhinan-workbench",
   "name": "Zhinan Workbench",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "minAppVersion": "1.7.2",
   "description": "All-in-one Chinese-friendly workbench: smart home dashboard, wall calendar, kanban, slash menu, WeChat/card/Word/PDF export, and AI agent diff guard.",
   "author": "obsidian指南",

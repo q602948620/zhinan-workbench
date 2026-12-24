@@ -48,6 +48,7 @@ export class ExportStudioModal extends Modal {
   async onOpen(): Promise<void> {
     const { contentEl } = this;
     contentEl.empty();
+    this.modalEl.addClass("zn-export-modal-shell");
     contentEl.addClass("zn-modal", "zn-export-modal");
 
     if (!this.targetFile) {

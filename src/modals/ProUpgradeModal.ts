@@ -30,6 +30,7 @@ export class ProUpgradeModal extends Modal {
   onOpen(): void {
     const { contentEl } = this;
     contentEl.empty();
+    this.modalEl.addClass("zn-pro-upgrade-modal-shell");
     contentEl.addClass("zn-modal", "zn-pro-upgrade-modal");
 
     const hero = contentEl.createDiv({ cls: "zn-pro-hero" });

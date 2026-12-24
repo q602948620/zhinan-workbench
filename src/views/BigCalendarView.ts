@@ -43,7 +43,7 @@ export class ZhinanBigCalendarView extends ItemView {
       if (this.selectedFolder && folder !== this.selectedFolder) continue;
 
       const cache = this.app.metadataCache.getFileCache(file);
-      const fm = cache?.frontmatter as Record<string, unknown> | undefined;
+      const fm = cache?.frontmatter;
       const fmDate: unknown = fm?.date ?? fm?.created ?? fm?.["创建日期"] ?? fm?.["日期"];
       const { dateKey } = extractDateKeyFromNote(file.basename, fmDate, file.stat.ctime);
       if (!dateKey.startsWith(ymPrefix)) continue;

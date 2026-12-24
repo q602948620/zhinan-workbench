@@ -70,7 +70,7 @@ export async function renderAIReviewTab(
     const delBtn = foot.createEl("button", { cls: "zn-btn zn-btn-ghost zn-btn-sm", text: "🗑️" });
     delBtn.addEventListener("click", (e) => { void (async () => {
       e.stopPropagation();
-      await plugin.app.vault.trash(file, true);
+      await plugin.app.fileManager.trashFile(file);
       new Notice(`已将废稿「${file.basename}」安全移至系统回收站`);
       onRefresh();
     })(); });

@@ -100,7 +100,7 @@ export class QuickCaptureModal extends Modal {
       this.onSaved?.();
     };
 
-    saveBtn.addEventListener("click", doSave);
+    saveBtn.addEventListener("click", () => { void doSave(); });
     textarea.addEventListener("keydown", (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
         e.preventDefault();
