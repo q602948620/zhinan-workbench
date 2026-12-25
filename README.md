@@ -67,3 +67,14 @@ npm test
 
 - **Continuous Updates / 持续更新**: This plugin is actively maintained with ongoing usability improvements, new themes, and cloud template packs.
 - **Support & Optional Pro / 支持作者与 Pro 获取**: [https://afdian.com/a/obsidianzhinan](https://afdian.com/a/obsidianzhinan)
+
+---
+
+## 💬 Contact, Tutorials & Support / 公众号教程与联系作者
+
+- **WeChat Official Account / 微信公众号**：**`obsidian指南`**（扫码关注获取中文使用教程、功能更新通知与精选模板）
+- **Author WeChat / 作者微信**：`q602948620`（添加请备注：`指南工作台`）
+- **Email / 联系邮箱**：`602948620@qq.com`
+- **Issue Feedback / 问题反馈**：[GitHub Issues](https://github.com/q602948620/zhinan-workbench/issues)
+
+![obsidian指南 公众号二维码](https://raw.githubusercontent.com/q602948620/zhinan-workbench/main/assets/wechat-oa-qr.png)

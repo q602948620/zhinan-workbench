@@ -741,3 +741,4 @@ html body.is-mobile .zn-heatmap-grid {
   flex-wrap: nowrap;
   -webkit-overflow-scrolling: touch;
 }
+.zn-pro-support-line { margin-top: 8px; font-size: 12px; line-height: 1.5; }

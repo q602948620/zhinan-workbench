@@ -101,6 +101,11 @@ export class ProUpgradeModal extends Modal {
       }
     })(); });
 
+    contentEl.createDiv({
+      cls: "zn-muted zn-pro-support-line",
+      text: "💬 购买、激活或换电脑解绑遇到问题？公众号「obsidian指南」 · 微信 q602948620（备注：指南工作台）· 邮箱 602948620@qq.com",
+    });
+
     const footer = contentEl.createDiv({ cls: "zn-modal-footer" });
     const closeBtn = footer.createEl("button", { cls: "zn-btn zn-btn-ghost", text: "继续使用免费版" });
     closeBtn.addEventListener("click", () => this.close());

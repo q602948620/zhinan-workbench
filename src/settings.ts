@@ -449,5 +449,32 @@ export class ZhinanSettingTab extends PluginSettingTab {
             this.display();
           })(); })
       );
+
+    // ========== 六、联系作者、公众号与售后支持 ==========
+    new Setting(containerEl).setName("💬 联系作者、公众号与售后支持").setHeading();
+
+    const copyText = (val: string, label: string) => {
+      void navigator.clipboard.writeText(val).then(() => new Notice(`已复制${label}：${val}`));
+    };
+
+    new Setting(containerEl)
+      .setName("微信公众号：obsidian指南")
+      .setDesc("微信搜索关注「obsidian指南」，获取完整中文图文教程、持续更新动态与精选模板。")
+      .addButton((btn) => btn.setButtonText("复制公众号名").onClick(() => copyText("obsidian指南", "公众号名")));
+
+    new Setting(containerEl)
+      .setName("作者微信：q602948620")
+      .setDesc("添加请备注「指南工作台」；支持 Pro 激活协助、换电脑设备解绑与功能建议沟通。")
+      .addButton((btn) => btn.setButtonText("复制微信号").onClick(() => copyText("q602948620", "微信号")));
+
+    new Setting(containerEl)
+      .setName("联系邮箱：602948620@qq.com")
+      .setDesc("也可通过邮件或 GitHub Issues 提交 Bug 反馈与合作交流。")
+      .addButton((btn) => btn.setButtonText("复制邮箱").onClick(() => copyText("602948620@qq.com", "邮箱")))
+      .addButton((btn) =>
+        btn.setButtonText("GitHub 反馈").onClick(() => {
+          window.open("https://github.com/q602948620/zhinan-workbench/issues", "_blank");
+        })
+      );
   }
 }
