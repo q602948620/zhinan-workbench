@@ -147,7 +147,7 @@ export class ZhinanSettingTab extends PluginSettingTab {
       priceBox.createSpan({ cls: "zn-promo-old", text: "¥199" });
 
       const promoFoot = promo.createDiv({ cls: "zn-promo-foot" });
-      promoFoot.createSpan({ cls: "zn-promo-note", text: "⚡ 直降特惠 · 一次开通终身有效 · 7 天内未激活全额退款" });
+      promoFoot.createSpan({ cls: "zn-promo-note", text: "⚡ 直降 ¥120 · 一次开通终身有效 · 含以后永久更新服务" });
       const goBtn = promoFoot.createEl("button", { cls: "zn-promo-cta", text: "🚀 去开通 →" });
       goBtn.addEventListener("click", () => {
         const raw = this.plugin.settings.purchaseUrl;
@@ -487,8 +487,8 @@ export class ZhinanSettingTab extends PluginSettingTab {
       .addButton((btn) => btn.setButtonText("复制公众号名").onClick(() => copyText("obsidian指南", "公众号名")));
 
     new Setting(containerEl)
-      .setName("作者微信：q602948620")
-      .setDesc("添加请备注「指南工作台」；支持 Pro 激活协助、换电脑设备解绑与功能建议沟通。")
+      .setName("有问题或更多功能定制：微信 q602948620")
+      .setDesc("使用中遇到任何问题，或需要专属功能定制开发，欢迎添加微信联系（备注：指南工作台）。")
       .addButton((btn) => btn.setButtonText("复制微信号").onClick(() => copyText("q602948620", "微信号")));
 
     new Setting(containerEl)
