@@ -742,3 +742,58 @@ html body.is-mobile .zn-heatmap-grid {
   -webkit-overflow-scrolling: touch;
 }
 .zn-pro-support-line { margin-top: 8px; font-size: 12px; line-height: 1.5; }
+
+/* ===== 设置页 Star 引导卡 & 暖金早鸟 Pro 特惠卡 ===== */
+.zn-star-banner {
+  display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding: 12px 16px; border-radius: 14px; margin-bottom: 14px;
+  background: linear-gradient(90deg, rgba(254, 243, 199, 0.72), rgba(255, 251, 235, 0.92));
+  border: 1px solid rgba(245, 158, 11, 0.32);
+}
+.theme-dark .zn-star-banner {
+  background: linear-gradient(90deg, rgba(180, 83, 9, 0.22), rgba(120, 53, 15, 0.16));
+  border-color: rgba(245, 158, 11, 0.35);
+}
+.zn-star-left { display: flex; align-items: center; gap: 10px; }
+.zn-star-ico { font-size: 20px; color: #d97706; line-height: 1; }
+.zn-star-title { font-size: 14px; font-weight: 700; color: var(--text-normal); }
+.zn-star-desc { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+html body button.zn-star-btn {
+  border-radius: 99px; padding: 6px 14px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  background: var(--background-primary); color: var(--text-normal);
+  border: 1px solid var(--background-modifier-border);
+}
+.zn-promo-card {
+  margin: 12px 0 18px; padding: 18px 20px; border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255, 251, 235, 0.96), rgba(254, 243, 199, 0.65));
+  border: 1px solid rgba(245, 158, 11, 0.45);
+}
+.theme-dark .zn-promo-card {
+  background: linear-gradient(135deg, rgba(180, 83, 9, 0.24), rgba(217, 119, 6, 0.14));
+  border-color: rgba(245, 158, 11, 0.42);
+}
+.zn-promo-row, .zn-promo-mid, .zn-promo-foot {
+  display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+}
+.zn-promo-badge {
+  display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 700;
+  background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff;
+}
+.zn-promo-top-sub { font-size: 12.5px; color: #b45309; font-weight: 600; }
+.theme-dark .zn-promo-top-sub { color: #fbbf24; }
+.zn-promo-mid { margin: 12px 0 14px; }
+.zn-promo-title { font-size: 17px; font-weight: 800; color: var(--text-normal); }
+.zn-promo-desc { font-size: 13px; color: var(--text-muted); margin-top: 4px; max-width: 520px; line-height: 1.5; }
+.zn-promo-price { display: flex; align-items: baseline; gap: 8px; }
+.zn-promo-now { font-size: 30px; font-weight: 900; color: #d97706; }
+.theme-dark .zn-promo-now { color: #fbbf24; }
+.zn-promo-old { font-size: 14px; color: var(--text-muted); text-decoration: line-through; }
+.zn-promo-foot { padding-top: 12px; border-top: 1px solid rgba(245, 158, 11, 0.28); }
+.zn-promo-note { font-size: 12.5px; color: #92400e; font-weight: 600; }
+.theme-dark .zn-promo-note { color: #fcd34d; }
+html body button.zn-promo-cta {
+  border: none; border-radius: 10px; padding: 8px 18px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+  color: #fff; background: linear-gradient(135deg, #f59e0b, #ea580c);
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);
+}
+html body button.zn-promo-cta:hover { filter: brightness(1.06); }

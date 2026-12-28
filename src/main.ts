@@ -275,7 +275,11 @@ export default class ZhinanWorkbenchPlugin extends Plugin {
     if (!this.settings.licenseServerUrl) {
       this.settings.licenseServerUrl = DEFAULT_SETTINGS.licenseServerUrl;
     }
-    if (!this.settings.purchaseUrl || this.settings.purchaseUrl === "https://afdian.com/") {
+    if (
+      !this.settings.purchaseUrl ||
+      this.settings.purchaseUrl === "https://afdian.com/" ||
+      this.settings.purchaseUrl === "https://afdian.com/a/obsidianzhinan"
+    ) {
       this.settings.purchaseUrl = DEFAULT_SETTINGS.purchaseUrl;
     }
   }

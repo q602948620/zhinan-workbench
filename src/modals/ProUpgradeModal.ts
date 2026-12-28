@@ -34,7 +34,7 @@ export class ProUpgradeModal extends Modal {
     contentEl.addClass("zn-modal", "zn-pro-upgrade-modal");
 
     const hero = contentEl.createDiv({ cls: "zn-pro-hero" });
-    hero.createDiv( { cls: "zn-pro-pill", text: "💎 指南工作台 Pro 专业版 · 一次买断 · 持续更新新增内容 · 3 设备通用" });
+    hero.createDiv({ cls: "zn-pro-pill", text: "💎 早鸟限时买断 ¥79（原价 ¥199）· 含以后永久更新 · 3 设备通用" });
     hero.createEl("h2", {
       text: this.triggerFeature ? `解锁「${this.triggerFeature}」及全部 Pro 生产力` : "把毛坯房 Obsidian 升级为高颜值中文工作台",
     });
@@ -110,9 +110,9 @@ export class ProUpgradeModal extends Modal {
     const closeBtn = footer.createEl("button", { cls: "zn-btn zn-btn-ghost", text: "继续使用免费版" });
     closeBtn.addEventListener("click", () => this.close());
 
-    const buyBtn = footer.createEl("button", { cls: "zn-btn zn-btn-pro", text: "💎 获取 Pro 永久买断激活码" });
+    const buyBtn = footer.createEl("button", { cls: "zn-btn zn-btn-pro", text: "🚀 去开通 ¥79 终身买断（原价 ¥199）→" });
     buyBtn.addEventListener("click", () => {
-      window.open(this.plugin.settings.purchaseUrl || "https://afdian.com/a/obsidianzhinan", "_blank");
+      window.open(this.plugin.settings.purchaseUrl || "https://602948620.xyz", "_blank");
     });
   }
 

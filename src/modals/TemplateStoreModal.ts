@@ -78,7 +78,7 @@ export class TemplateStoreModal extends Modal {
     btn.addEventListener("click", () => { void (async () => {
       if (pack.proOnly && !proActive) {
         new Notice("该场景包为 Pro 专属，请在设置中激活 Pro 激活码即可解锁！");
-        window.open(this.plugin.settings.purchaseUrl || "https://afdian.com/a/obsidianzhinan", "_blank");
+        window.open(this.plugin.settings.purchaseUrl || "https://602948620.xyz", "_blank");
         return;
       }
 

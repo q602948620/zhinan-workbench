@@ -66,7 +66,7 @@ npm test
 ```
 
 - **Continuous Updates / 持续更新**: This plugin is actively maintained with ongoing usability improvements, new themes, and cloud template packs.
-- **Support & Optional Pro / 支持作者与 Pro 获取**: [https://afdian.com/a/obsidianzhinan](https://afdian.com/a/obsidianzhinan)
+- **Support & Optional Pro / 支持作者与 Pro 获取**: [https://602948620.xyz](https://602948620.xyz)
 
 ---
 

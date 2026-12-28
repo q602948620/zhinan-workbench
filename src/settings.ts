@@ -27,6 +27,18 @@ export class ZhinanSettingTab extends PluginSettingTab {
     const proActive = isProActive(this.plugin.settings);
     const deviceId = ensureDeviceId(this.plugin.settings);
 
+    // 顶部暖黄 GitHub Star 卡片
+    const starBar = containerEl.createDiv({ cls: "zn-star-banner" });
+    const starLeft = starBar.createDiv({ cls: "zn-star-left" });
+    starLeft.createSpan({ cls: "zn-star-ico", text: "☆" });
+    const starTxt = starLeft.createDiv();
+    starTxt.createDiv({ cls: "zn-star-title", text: "喜欢指南工作台？" });
+    starTxt.createDiv({ cls: "zn-star-desc", text: "在 GitHub 上点个 Star，可以帮更多 Obsidian 创作者发现它。" });
+    const starBtn = starBar.createEl("button", { cls: "zn-star-btn", text: "Star on GitHub" });
+    starBtn.addEventListener("click", () => {
+      window.open("https://github.com/q602948620/zhinan-workbench", "_blank");
+    });
+
     // 顶部品牌卡 + Pro 授权状态
     const banner = containerEl.createDiv({ cls: `zn-settings-banner ${proActive ? "is-pro" : ""}` });
     const bannerLeft = banner.createDiv();
@@ -118,18 +130,30 @@ export class ZhinanSettingTab extends PluginSettingTab {
             })(); })
         );
     } else {
-      new Setting(containerEl)
-        .setName("获取 Pro 专业版激活码")
-        .setDesc(
-          "支持微信/支付宝，一次买断最多绑定 3 台设备（Windows / Mac / 手机通用），永久畅享后续持续更新优化与不断新增的功能及云端内容。"
-        )
-        .addButton((btn) =>
-          btn.setButtonText("前往获取 Pro 授权").onClick(() => {
-            const raw = this.plugin.settings.purchaseUrl;
-            const url = raw && raw !== "https://afdian.com/" ? raw : "https://afdian.com/a/obsidianzhinan";
-            window.open(url, "_blank");
-          })
-        );
+      const promo = containerEl.createDiv({ cls: "zn-promo-card" });
+      const promoTop = promo.createDiv({ cls: "zn-promo-row" });
+      promoTop.createSpan({ cls: "zn-promo-badge", text: "🔥 早鸟限时特惠" });
+      promoTop.createSpan({ cls: "zn-promo-top-sub", text: "原价 ¥199 · 含以后永久更新服务" });
+
+      const promoMid = promo.createDiv({ cls: "zn-promo-mid" });
+      const midLeft = promoMid.createDiv();
+      midLeft.createDiv({ cls: "zn-promo-title", text: "指南工作台 Pro 终身买断" });
+      midLeft.createDiv({
+        cls: "zn-promo-desc",
+        text: "早鸟特惠期间直降 ¥120，一次开通享 3 台设备通用（电脑/手机皆可）与永久功能更新，支持支付宝与微信扫码开通。",
+      });
+      const priceBox = promoMid.createDiv({ cls: "zn-promo-price" });
+      priceBox.createSpan({ cls: "zn-promo-now", text: "¥79" });
+      priceBox.createSpan({ cls: "zn-promo-old", text: "¥199" });
+
+      const promoFoot = promo.createDiv({ cls: "zn-promo-foot" });
+      promoFoot.createSpan({ cls: "zn-promo-note", text: "⚡ 直降特惠 · 一次开通终身有效 · 7 天内未激活全额退款" });
+      const goBtn = promoFoot.createEl("button", { cls: "zn-promo-cta", text: "🚀 去开通 →" });
+      goBtn.addEventListener("click", () => {
+        const raw = this.plugin.settings.purchaseUrl;
+        const url = raw && !raw.includes("afdian.com") ? raw : "https://602948620.xyz";
+        window.open(url, "_blank");
+      });
     }
 
     // ========== 二、智能首页与视觉风格 ==========

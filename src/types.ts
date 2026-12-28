@@ -138,7 +138,7 @@ export const DEFAULT_SETTINGS: ZhinanSettings = {
   removeWatermark: false,
 
   licenseServerUrl: "https://api.602948620.xyz",
-  purchaseUrl: "https://afdian.com/a/obsidianzhinan",
+  purchaseUrl: "https://602948620.xyz",
   licenseKey: "",
   deviceId: "",
   licensePlan: "free",
