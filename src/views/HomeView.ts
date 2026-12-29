@@ -233,21 +233,23 @@ export class ZhinanHomeView extends ItemView {
       this.createStatChip(statsRow, "💎 当前版本", "Pro 专业版", true);
     }
 
-    // 重点项目导航栏（4 列 × 2 行对称 Bento 磁贴矩阵）
+    // 全功能快捷启动磁贴矩阵（紧凑 5 列 × 2 行，后续新功能统一汇总于此）
     const dock = hero.createDiv({ cls: "zn-nav-dock" });
     const aiChanges = this.plugin.aiGuard?.getChanges().length || 0;
     const dockItems: Array<{
       icon: string; title: string; desc: string; tint: string;
       primary?: boolean; badge?: string; badgeAlert?: boolean; onClick: () => void;
     }> = [
-      { icon: "⚡", title: "极速闪念", desc: "随时记录灵感与待办", tint: "#6366f1", primary: true, onClick: () => this.plugin.openQuickCapture(() => void this.refresh()) },
-      { icon: "📅", title: "今日日记", desc: "一键打开当天复盘", tint: "#0ea5e9", onClick: () => void this.openOrCreateDailyNote(formatDateYYYYMMDD(new Date())) },
-      { icon: "🎨", title: "多端导出工坊", desc: "公众号 / 小红书 / Word / PDF", tint: "#ec4899", onClick: () => this.plugin.openExportStudio(snap.recentFiles[0]) },
-      { icon: "🗓️", title: "全屏大挂历", desc: "按月全景浏览笔记", tint: "#f59e0b", badge: proActive ? undefined : "PRO", onClick: () => void this.plugin.activateBigCalendarView() },
-      { icon: "🗂️", title: "无代码看板", desc: "拖拽流转项目状态", tint: "#10b981", badge: proActive ? undefined : "PRO", onClick: () => void this.plugin.activateKanbanView() },
-      { icon: "🤖", title: "AI 协作专栏", desc: "WorkBuddy 护栏与省 Token", tint: "#8b5cf6", badge: aiChanges > 0 ? String(aiChanges) : undefined, badgeAlert: aiChanges > 0, onClick: () => void this.plugin.activateAIHubView() },
-      { icon: "✨", title: "1 秒整库换装", desc: "首页皮肤 + 彩虹目录", tint: "#f97316", onClick: () => this.plugin.openMakeover() },
-      { icon: "📦", title: "云端模板商店", desc: "精选场景一键安装", tint: "#06b6d4", badge: proActive ? undefined : "PRO", onClick: () => this.plugin.openTemplateStore() },
+      { icon: "⚡", title: "极速闪念", desc: "灵感与待办", tint: "#6366f1", primary: true, onClick: () => this.plugin.openQuickCapture(() => void this.refresh()) },
+      { icon: "📅", title: "今日日记", desc: "当天复盘", tint: "#0ea5e9", onClick: () => void this.openOrCreateDailyNote(formatDateYYYYMMDD(new Date())) },
+      { icon: "🎨", title: "导出工坊", desc: "公众号/小红书/PDF", tint: "#ec4899", onClick: () => this.plugin.openExportStudio(snap.recentFiles[0]) },
+      { icon: "🗓️", title: "全屏挂历", desc: "按月全景笔记", tint: "#f59e0b", badge: proActive ? undefined : "PRO", onClick: () => void this.plugin.activateBigCalendarView() },
+      { icon: "🗂️", title: "项目看板", desc: "无代码拖拽", tint: "#10b981", badge: proActive ? undefined : "PRO", onClick: () => void this.plugin.activateKanbanView() },
+      { icon: "🤖", title: "AI 协作", desc: "护栏与省流", tint: "#8b5cf6", badge: aiChanges > 0 ? String(aiChanges) : undefined, badgeAlert: aiChanges > 0, onClick: () => void this.plugin.activateAIHubView() },
+      { icon: "✨", title: "整库换装", desc: "皮肤与彩虹目录", tint: "#f97316", onClick: () => this.plugin.openMakeover() },
+      { icon: "📦", title: "模板商店", desc: "精选场景包", tint: "#06b6d4", badge: proActive ? undefined : "PRO", onClick: () => this.plugin.openTemplateStore() },
+      { icon: "🧹", title: "一键清理", desc: "瘦身与去重", tint: "#14b8a6", onClick: () => this.plugin.openVaultCleaner() },
+      { icon: "🖼️", title: "知识图库", desc: "按笔记目录看图", tint: "#3b82f6", onClick: () => this.plugin.openVaultImageGallery() },
     ];
 
     dockItems.forEach((item) => {

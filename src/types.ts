@@ -74,6 +74,7 @@ export interface ZhinanSettings {
   // 编辑增强
   enableSlashMenu: boolean;
   enableFloatingToolbar: boolean;
+  enableImageViewer: boolean;
 
   // 导出工坊
   exportAuthorName: string;
@@ -128,6 +129,7 @@ export const DEFAULT_SETTINGS: ZhinanSettings = {
 
   enableSlashMenu: true,
   enableFloatingToolbar: true,
+  enableImageViewer: true,
 
   exportAuthorName: "obsidian指南",
   exportAuthorSubtitle: "用 Obsidian 打造个人知识库",

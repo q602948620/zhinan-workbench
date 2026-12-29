@@ -17,18 +17,22 @@ import { TemplateStoreModal } from "./modals/TemplateStoreModal";
 import { ItemStyleModal } from "./modals/ItemStyleModal";
 import { MakeoverModal } from "./modals/MakeoverModal";
 import { ProUpgradeModal } from "./modals/ProUpgradeModal";
+import { VaultCleanerModal } from "./modals/VaultCleanerModal";
+import { VaultGalleryModal } from "./modals/VaultGalleryModal";
 import {
   FileExplorerStyleController,
   migrateItemStylesOnRename,
 } from "./services/fileExplorerStyle";
 import { getParentPath, migrateCustomSortOnRename } from "./services/customSortLogic";
 import { registerFileExplorerDragSort, runSortActionForPath } from "./services/fileExplorerDrag";
+import { ImageViewerController } from "./services/imageViewerController";
 
 export default class ZhinanWorkbenchPlugin extends Plugin {
   settings: ZhinanSettings = { ...DEFAULT_SETTINGS };
   aiGuard!: AIChangeGuardService;
   private floatingToolbar: FloatingToolbarController | null = null;
   private fileStyleController: FileExplorerStyleController | null = null;
+  private imageViewerController: ImageViewerController | null = null;
   private refreshTimer: number | null = null;
 
   async onload(): Promise<void> {
@@ -50,6 +54,8 @@ export default class ZhinanWorkbenchPlugin extends Plugin {
     this.fileStyleController = new FileExplorerStyleController(this);
     this.fileStyleController.mount();
     registerFileExplorerDragSort(this);
+    this.imageViewerController = new ImageViewerController(this);
+    this.imageViewerController.mount();
 
     this.registerEvent(
       this.app.workspace.on("file-menu", (menu, file) => {
@@ -90,6 +96,9 @@ export default class ZhinanWorkbenchPlugin extends Plugin {
     });
     this.addRibbonIcon("bot", "打开 AI 协作专栏（WorkBuddy 护栏中心）", () => {
       void this.activateAIHubView();
+    });
+    this.addRibbonIcon("eraser", "知识库一键清理体检中心", () => {
+      this.openVaultCleaner();
     });
 
     this.registerCommands();
@@ -134,6 +143,8 @@ export default class ZhinanWorkbenchPlugin extends Plugin {
     this.floatingToolbar = null;
     this.fileStyleController?.unmount();
     this.fileStyleController = null;
+    this.imageViewerController?.unmount();
+    this.imageViewerController = null;
     if (this.refreshTimer !== null) {
       window.clearTimeout(this.refreshTimer);
       this.refreshTimer = null;
@@ -145,6 +156,8 @@ export default class ZhinanWorkbenchPlugin extends Plugin {
     this.addCommand({ id: "open-big-calendar", name: "打开全屏大挂历视图", callback: () => void this.activateBigCalendarView() });
     this.addCommand({ id: "open-kanban", name: "打开无代码拖拽项目看板", callback: () => void this.activateKanbanView() });
     this.addCommand({ id: "open-makeover", name: "1 秒整库换装魔法（首页 + 彩虹文件夹）", callback: () => this.openMakeover() });
+    this.addCommand({ id: "open-vault-cleaner", name: "知识库一键清理体检中心（孤立附件/空笔记/去重）", callback: () => this.openVaultCleaner() });
+    this.addCommand({ id: "open-vault-gallery", name: "打开知识库图库中心（按笔记目录看图与缩放）", callback: () => this.openVaultImageGallery() });
     this.addCommand({ id: "open-ai-hub", name: "打开 AI 协作专栏（WorkBuddy 护栏中心）", callback: () => void this.activateAIHubView() });
     this.addCommand({ id: "open-pro-upgrade", name: "查看指南工作台 Pro 权益与激活", callback: () => this.openProUpgrade() });
     this.addCommand({ id: "quick-capture", name: "极速闪念记录（快速写入收件箱/日记）", callback: () => this.openQuickCapture() });
@@ -197,6 +210,8 @@ export default class ZhinanWorkbenchPlugin extends Plugin {
   openOnboardingWizard(): void { new OnboardingModal(this.app, this).open(); }
   openTemplateStore(): void { new TemplateStoreModal(this.app, this).open(); }
   openMakeover(): void { new MakeoverModal(this.app, this).open(); }
+  openVaultCleaner(): void { new VaultCleanerModal(this.app, this).open(); }
+  openVaultImageGallery(): void { new VaultGalleryModal(this.app).open(); }
   openProUpgrade(triggerFeature = "", onActivated?: () => void): void {
     new ProUpgradeModal(this.app, this, triggerFeature, onActivated).open();
   }
@@ -213,6 +228,7 @@ export default class ZhinanWorkbenchPlugin extends Plugin {
 
   refreshFileExplorerStyles(): void {
     this.fileStyleController?.scheduleApply();
+    this.imageViewerController?.syncBodyClass();
   }
 
   refreshHomeViews(): void {

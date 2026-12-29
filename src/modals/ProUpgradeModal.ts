@@ -12,7 +12,7 @@ const PRO_HIGHLIGHTS: Array<{ icon: string; title: string; desc: string }> = [
   { icon: "📄", title: "全能 4 件套导出工坊", desc: "小红书 3:4 无水印卡片 + 公众号 8 套皮肤 + 精致 Word + 局部章节 PDF" },
   { icon: "✨", title: "1 秒整库换装魔法", desc: "一键同步切换高颜值首页皮肤、左侧彩虹文件夹图标与配色（支持恢复）" },
   { icon: "🤖", title: "WorkBuddy / AI 协作专栏", desc: "AI 改库自动备份与一键回滚、三层 Wiki 架构、审阅队列与上下文一键打包" },
-  { icon: "☁️", title: "持续更新与云端新内容", desc: "插件长期维护迭代，定期新增功能、主题皮肤与精选场景模板，买断享 3 设备通用" },
+  { icon: "☁️", title: "持续更新与云端新内容", desc: "插件长期维护迭代，定期新增功能、主题皮肤与精选场景模板，买断享多端通用与多设备支持" },
 ];
 
 export class ProUpgradeModal extends Modal {
@@ -34,7 +34,7 @@ export class ProUpgradeModal extends Modal {
     contentEl.addClass("zn-modal", "zn-pro-upgrade-modal");
 
     const hero = contentEl.createDiv({ cls: "zn-pro-hero" });
-    hero.createDiv({ cls: "zn-pro-pill", text: "💎 早鸟限时买断 ¥79（原价 ¥199）· 含以后永久更新 · 3 设备通用" });
+    hero.createDiv({ cls: "zn-pro-pill", text: "💎 早鸟限时买断 ¥79（原价 ¥199）· 含以后永久更新 · 多端通用多设备支持" });
     hero.createEl("h2", {
       text: this.triggerFeature ? `解锁「${this.triggerFeature}」及全部 Pro 生产力` : "把毛坯房 Obsidian 升级为高颜值中文工作台",
     });

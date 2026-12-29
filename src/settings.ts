@@ -140,7 +140,7 @@ export class ZhinanSettingTab extends PluginSettingTab {
       midLeft.createDiv({ cls: "zn-promo-title", text: "指南工作台 Pro 终身买断" });
       midLeft.createDiv({
         cls: "zn-promo-desc",
-        text: "早鸟特惠期间直降 ¥120，一次开通享 3 台设备通用（电脑/手机皆可）与永久功能更新，支持支付宝与微信扫码开通。",
+        text: "早鸟特惠期间直降 ¥120，一次开通享多端通用与多设备支持（电脑/手机皆可）及永久功能更新，支持支付宝与微信扫码开通。",
       });
       const priceBox = promoMid.createDiv({ cls: "zn-promo-price" });
       priceBox.createSpan({ cls: "zn-promo-now", text: "¥79" });
@@ -363,6 +363,17 @@ export class ZhinanSettingTab extends PluginSettingTab {
         toggle.setValue(this.plugin.settings.enableFloatingToolbar).onChange((value) => { void (async () => {
           this.plugin.settings.enableFloatingToolbar = value;
           await this.plugin.saveSettings();
+        })(); })
+      );
+
+    new Setting(containerEl)
+      .setName("启用图片无极缩放看图灯箱（免费功能）")
+      .setDesc("点击笔记或画廊中的任意图片即可全屏放大，支持滚轮缩放、拖拽平移、旋转翻转、多图切换、一键复制原图与手机双指捏合。")
+      .addToggle((toggle) =>
+        toggle.setValue(this.plugin.settings.enableImageViewer !== false).onChange((value) => { void (async () => {
+          this.plugin.settings.enableImageViewer = value;
+          await this.plugin.saveSettings();
+          this.plugin.refreshFileExplorerStyles();
         })(); })
       );
 
