@@ -160,6 +160,15 @@ export class ExportStudioModal extends Modal {
     const left = body.createDiv({ cls: "zn-export-controls" });
     const right = body.createDiv({ cls: "zn-export-preview-pane" });
 
+    const liveJump = left.createEl("button", {
+      cls: "zn-btn zn-btn-block zn-wl-jump-btn",
+      text: "📱 打开右侧双屏实时排版（左写右看 · 经典/优雅/简洁）",
+    });
+    liveJump.addEventListener("click", () => {
+      this.close();
+      void this.plugin.activateWechatLiveView();
+    });
+
     left.createEl("h4", { text: "选择排版主题（免微信 API，直接粘贴）" });
     const themeGrid = left.createDiv({ cls: "zn-swatch-grid" });
 

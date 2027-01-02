@@ -74,6 +74,7 @@ export interface ZhinanSettings {
   // 编辑增强
   enableSlashMenu: boolean;
   enableFloatingToolbar: boolean;
+  pinFloatingToolbar: boolean;
   enableImageViewer: boolean;
 
   // 导出工坊
@@ -84,6 +85,7 @@ export interface ZhinanSettings {
   defaultCardTheme: CardThemeId;
   defaultCardRatio: CardAspectRatio;
   removeWatermark: boolean;
+  wechatLiveStyle?: Partial<import("./services/wechatPresetTypes").WechatStyleConfig>;
 
   // Pro 授权与云端配置
   licenseServerUrl: string;
@@ -129,6 +131,7 @@ export const DEFAULT_SETTINGS: ZhinanSettings = {
 
   enableSlashMenu: true,
   enableFloatingToolbar: true,
+  pinFloatingToolbar: true,
   enableImageViewer: true,
 
   exportAuthorName: "obsidian指南",

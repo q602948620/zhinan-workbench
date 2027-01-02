@@ -7,19 +7,21 @@ import {
 
 export interface LightboxImageItem { src: string; alt: string; }
 
-async function copyImageToClipboard(img: HTMLImageElement): Promise<void> {
+export async function copyImageElementToClipboard(img: HTMLImageElement, label = ""): Promise<boolean> {
   const cv = document.body.createEl("canvas", { cls: "zn-hidden-canvas" });
   try {
     cv.width = img.naturalWidth || img.width; cv.height = img.naturalHeight || img.height;
     const ctx = cv.getContext("2d");
-    if (!ctx) throw new Error("Canvas 不可用");
+    if (!ctx || !cv.width || !cv.height) throw new Error("Canvas 不可用");
     ctx.drawImage(img, 0, 0);
     const blob = await new Promise<Blob | null>((res) => cv.toBlob(res, "image/png"));
     if (!blob || typeof ClipboardItem === "undefined") throw new Error("当前环境不支持图片剪贴板");
     await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
-    new Notice("✅ 已复制高清图片到剪贴板，可直接粘贴到微信/文档");
+    new Notice(label ? `✅ 已复制原图「${label}」，切到公众号按 Ctrl+V 即可秒传！` : "✅ 已复制高清图片到剪贴板，可直接粘贴到微信/文档");
+    return true;
   } catch {
-    new Notice("复制图片受限，请右键图片或截图保存");
+    new Notice("复制图片受限，请右键图片或稍后重试");
+    return false;
   } finally { cv.remove(); }
 }
 
@@ -64,7 +66,7 @@ export function openImageLightbox(album: LightboxImageItem[], startIndex: number
   addTool("↺", "逆时针旋转 90°", () => { state = rotateTransform(state, -90); apply(); });
   addTool("↻", "顺时针旋转 90° (R)", () => { state = rotateTransform(state, 90); apply(); });
   addTool("⇄", "水平翻转", () => { state = flipTransform(state); apply(); });
-  addTool("📋 复制", "复制高清图片到剪贴板", () => { void copyImageToClipboard(img); });
+  addTool("📋 复制", "复制高清图片到剪贴板", () => { void copyImageElementToClipboard(img); });
   if (album.length > 1) {
     stage.createEl("button", { cls: "zn-lightbox-nav is-prev", attr: { title: "上一张 (←)" }, text: "‹" }).addEventListener("click", () => show(idx - 1));
     stage.createEl("button", { cls: "zn-lightbox-nav is-next", attr: { title: "下一张 (→)" }, text: "›" }).addEventListener("click", () => show(idx + 1));

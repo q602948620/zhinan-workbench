@@ -357,12 +357,24 @@ export class ZhinanSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl)
-      .setName("启用划词悬浮格式工具栏")
-      .setDesc("选中文字自动弹出类似飞书/Word 的悬浮栏，一键加粗、高亮、转待办、插提示框与双链。")
+      .setName("启用编辑格式工具栏（含撤回/重做）")
+      .setDesc("提供类似飞书/Word 的快捷格式栏，支持一键撤回、重做、加粗、高亮、转待办、插提示框与双链。")
       .addToggle((toggle) =>
         toggle.setValue(this.plugin.settings.enableFloatingToolbar).onChange((value) => { void (async () => {
           this.plugin.settings.enableFloatingToolbar = value;
           await this.plugin.saveSettings();
+          this.plugin.refreshFileExplorerStyles();
+        })(); })
+      );
+
+    new Setting(containerEl)
+      .setName("固定格式工具栏在编辑区顶部")
+      .setDesc("默认开启：工具栏始终固定停靠在当前笔记编辑区上方；关闭后改为仅在划选文字时浮动弹出（也可点工具栏最右侧 📌 随时切换）。")
+      .addToggle((toggle) =>
+        toggle.setValue(this.plugin.settings.pinFloatingToolbar !== false).onChange((value) => { void (async () => {
+          this.plugin.settings.pinFloatingToolbar = value;
+          await this.plugin.saveSettings();
+          this.plugin.refreshFileExplorerStyles();
         })(); })
       );
 

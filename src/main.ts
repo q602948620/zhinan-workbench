@@ -6,6 +6,7 @@ import { VIEW_TYPE_ZHINAN_HOME, ZhinanHomeView } from "./views/HomeView";
 import { VIEW_TYPE_ZHINAN_CALENDAR, ZhinanBigCalendarView } from "./views/BigCalendarView";
 import { VIEW_TYPE_ZHINAN_KANBAN, ZhinanKanbanView } from "./views/KanbanView";
 import { VIEW_TYPE_ZHINAN_AI_HUB, ZhinanAIHubView } from "./views/AIHubView";
+import { VIEW_TYPE_ZHINAN_WECHAT_LIVE, ZhinanWechatLiveView } from "./views/WechatLiveView";
 import { AIChangeGuardService } from "./services/aiGuard";
 import { ZhinanSlashMenu } from "./editor/SlashMenu";
 import { FloatingToolbarController } from "./editor/FloatingToolbar";
@@ -46,6 +47,7 @@ export default class ZhinanWorkbenchPlugin extends Plugin {
     this.registerView(VIEW_TYPE_ZHINAN_CALENDAR, (leaf) => new ZhinanBigCalendarView(leaf, this));
     this.registerView(VIEW_TYPE_ZHINAN_KANBAN, (leaf) => new ZhinanKanbanView(leaf, this));
     this.registerView(VIEW_TYPE_ZHINAN_AI_HUB, (leaf) => new ZhinanAIHubView(leaf, this));
+    this.registerView(VIEW_TYPE_ZHINAN_WECHAT_LIVE, (leaf) => new ZhinanWechatLiveView(leaf, this));
     this.registerEditorSuggest(new ZhinanSlashMenu(this.app, this));
 
     this.floatingToolbar = new FloatingToolbarController(this);
@@ -91,8 +93,11 @@ export default class ZhinanWorkbenchPlugin extends Plugin {
     this.addRibbonIcon("home", "打开指南智能首页", () => {
       void this.activateHomeView();
     });
-    this.addRibbonIcon("sparkles", "打开多端导出工坊（公众号/小红书/Word/PDF）", () => {
+    this.addRibbonIcon("sparkles", "打开多端导出工坊（小红书卡片/Word/PDF）", () => {
       this.openExportStudio();
+    });
+    this.addRibbonIcon("send", "公众号实时排版（右侧栏弹出）", () => {
+      void this.activateWechatLiveView(true);
     });
     this.addRibbonIcon("bot", "打开 AI 协作专栏（WorkBuddy 护栏中心）", () => {
       void this.activateAIHubView();
@@ -162,6 +167,7 @@ export default class ZhinanWorkbenchPlugin extends Plugin {
     this.addCommand({ id: "open-pro-upgrade", name: "查看指南工作台 Pro 权益与激活", callback: () => this.openProUpgrade() });
     this.addCommand({ id: "quick-capture", name: "极速闪念记录（快速写入收件箱/日记）", callback: () => this.openQuickCapture() });
     this.addCommand({ id: "open-export-studio", name: "打开多端导出工坊（公众号富文本 / 小红书卡片）", callback: () => this.openExportStudio() });
+    this.addCommand({ id: "open-wechat-live", name: "打开公众号排版右侧栏（不打断浏览笔记）", callback: () => void this.activateWechatLiveView() });
     this.addCommand({ id: "open-template-store", name: "打开云端场景模板商店", callback: () => this.openTemplateStore() });
     this.addCommand({ id: "open-onboarding", name: "打开新手开箱初始化向导", callback: () => this.openOnboardingWizard() });
     this.addCommand({
@@ -206,6 +212,26 @@ export default class ZhinanWorkbenchPlugin extends Plugin {
     if (leaf.view instanceof ZhinanAIHubView) leaf.view.refresh();
   }
 
+  async activateWechatLiveView(toggle = false): Promise<void> {
+    const existing = this.app.workspace.getLeavesOfType(VIEW_TYPE_ZHINAN_WECHAT_LIVE);
+    if (existing.length > 0) {
+      const leaf = existing[0];
+      const rightSplit = this.app.workspace.rightSplit;
+      if (toggle && rightSplit && !rightSplit.collapsed) {
+        rightSplit.collapse();
+        return;
+      }
+      await this.app.workspace.revealLeaf(leaf);
+      if (leaf.view instanceof ZhinanWechatLiveView) await leaf.view.syncActiveFile();
+      return;
+    }
+    const leaf = this.app.workspace.getRightLeaf(false);
+    if (!leaf) return;
+    await leaf.setViewState({ type: VIEW_TYPE_ZHINAN_WECHAT_LIVE, active: true });
+    await this.app.workspace.revealLeaf(leaf);
+    if (leaf.view instanceof ZhinanWechatLiveView) await leaf.view.syncActiveFile();
+  }
+
   openQuickCapture(onSaved?: () => void): void { new QuickCaptureModal(this.app, this, onSaved).open(); }
   openOnboardingWizard(): void { new OnboardingModal(this.app, this).open(); }
   openTemplateStore(): void { new TemplateStoreModal(this.app, this).open(); }
@@ -229,6 +255,7 @@ export default class ZhinanWorkbenchPlugin extends Plugin {
   refreshFileExplorerStyles(): void {
     this.fileStyleController?.scheduleApply();
     this.imageViewerController?.syncBodyClass();
+    this.floatingToolbar?.refresh();
   }
 
   refreshHomeViews(): void {
